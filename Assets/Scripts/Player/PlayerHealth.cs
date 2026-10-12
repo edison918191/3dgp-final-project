@@ -2,12 +2,12 @@
 using UnityEngine;
 using System;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IDamageable
 {
     [Header("Health Settings")]
     [SerializeField] private float maxHealth = 100f;
 
-    private float currentHealth;
+    [SerializeField] private float currentHealth;
     private bool isDead;
 
     // 提供其他 Script 讀取生命值
@@ -83,5 +83,10 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log("Player Died!");
 
         OnDied?.Invoke();
+    }
+
+    public void TakeDamage(float damage, GameObject attacker)
+    {
+        TakeDamage(damage);
     }
 }
