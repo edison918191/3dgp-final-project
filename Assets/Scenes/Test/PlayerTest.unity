@@ -242,6 +242,9 @@ GameObject:
   - component: {fileID: 834210661}
   - component: {fileID: 834210660}
   - component: {fileID: 834210659}
+  - component: {fileID: 834210665}
+  - component: {fileID: 834210664}
+  - component: {fileID: 834210666}
   m_Layer: 0
   m_Name: ExampleEnemy
   m_TagString: Untagged
@@ -261,9 +264,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 678a6583f8052429e98470b71f92045f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExampleEnemy
-  maxHealth: 100
-  xpReward: 50
-  coinReward: 1000
   attackRange: 2
   attackDamage: 10
   attackInterval: 1
@@ -360,6 +360,45 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &834210664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834210658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a35108bbaac43ef870cc13191571ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyReward
+  xpReward: 50
+  coinReward: 20
+--- !u!114 &834210665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834210658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec242e8b7a65a45b5bfe935cefe5ae3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 100
+--- !u!114 &834210666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834210658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9130770b58a404d87ac48d4dcbe2d267, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
 --- !u!1 &862305017
 GameObject:
   m_ObjectHideFlags: 0

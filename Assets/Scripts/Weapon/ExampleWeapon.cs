@@ -56,13 +56,12 @@ public class ExampleWeapon : MonoBehaviour
             Debug.Log("Hit: " + hit.collider.name);
 
             // 檢查是否命中敵人
-            ExampleEnemy enemy =
-                hit.collider.GetComponentInParent<ExampleEnemy>();
+            IDamageable target =
+                hit.collider.GetComponentInParent<IDamageable>();
 
-            if (enemy != null)
+            if (target != null)
             {
-                // 對敵人造成傷害
-                enemy.TakeDamage(damage, owner);
+                target.TakeDamage(damage, owner);
             }
         }
 
