@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -8,8 +9,9 @@ public class EnemySpawner : MonoBehaviour
     [Header("Spawn Settings")]
     [SerializeField] private GameObject[] enemyPrefabs;
     [SerializeField] private Transform[] spawnPoints;
-    [SerializeField] private int spawnCount = 5;
+    [SerializeField] private int maxAliveEnemies = 5;
     [SerializeField] private float spawnInterval = 2f;
+    [SerializeField] private float respawnCooldown = 5f;
     [SerializeField] private bool spawnOnStart = true;
 
     [Header("Overlap Check")]
@@ -17,9 +19,18 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private float retryInterval = 1f;
 
+    private readonly HashSet<EnemyHealth> aliveEnemies =
+        new HashSet<EnemyHealth>();
+
     private bool isSpawning;
+    private Coroutine initialSpawnCoroutine;
+    private readonly List<Coroutine> respawnCoroutines =
+        new List<Coroutine>();
+
+    public int AliveCount => aliveEnemies.Count;
 
     public event Action<EnemyHealth> OnEnemySpawned;
+    public event Action<EnemyHealth> OnEnemyDied;
 
     private void Start()
     {
@@ -43,89 +54,145 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        StartCoroutine(SpawnRoutine());
-    }
-
-    private IEnumerator SpawnRoutine()
-    {
         isSpawning = true;
 
-        int spawnedCount = 0;
-
-        while (spawnedCount < spawnCount)
+        // 只在第一次啟動時填滿初始敵人
+        if (aliveEnemies.Count == 0 && !hasStartedBefore)
         {
-            Transform availablePoint = FindAvailableSpawnPoint();
-
-            if (availablePoint == null)
-            {
-                // 所有生成點都被佔用，稍後再試
-                yield return new WaitForSeconds(
-                    Mathf.Max(0.1f, retryInterval)
-                );
-
-                continue;
-            }
-
-            GameObject prefab =
-                enemyPrefabs[UnityEngine.Random.Range(
-                    0, enemyPrefabs.Length
-                )];
-
-            if (prefab == null)
-            {
-                Debug.LogWarning(
-                    "EnemySpawner: Selected enemy prefab is null."
-                );
-                yield return null;
-                continue;
-            }
-
-            GameObject enemy = Instantiate(
-                prefab,
-                availablePoint.position,
-                availablePoint.rotation
+            hasStartedBefore = true;
+            initialSpawnCoroutine = StartCoroutine(
+                InitialSpawnRoutine()
             );
+        }
+    }
 
-            EnemyHealth health =
-                enemy.GetComponent<EnemyHealth>();
+    private bool hasStartedBefore;
 
-            if (health != null)
-            {
-                OnEnemySpawned?.Invoke(health);
-            }
-            else
-            {
-                Debug.LogWarning(
-                    $"Spawned enemy {enemy.name} has no EnemyHealth."
-                );
-            }
-
-            spawnedCount++;
-
-            Debug.Log(
-                $"Enemy spawned: {spawnedCount}/{spawnCount}"
-            );
-
-            if (spawnedCount < spawnCount)
+    private IEnumerator InitialSpawnRoutine()
+    {
+        while (isSpawning &&
+               aliveEnemies.Count < maxAliveEnemies)
+        {
+            if (TrySpawnEnemy())
             {
                 yield return new WaitForSeconds(
                     Mathf.Max(0f, spawnInterval)
                 );
             }
+            else
+            {
+                yield return new WaitForSeconds(
+                    Mathf.Max(0.1f, retryInterval)
+                );
+            }
         }
 
-        isSpawning = false;
+        initialSpawnCoroutine = null;
+    }
+
+    private bool TrySpawnEnemy()
+    {
+        if (!isSpawning ||
+            aliveEnemies.Count >= maxAliveEnemies)
+            return false;
+
+        Transform point = FindAvailableSpawnPoint();
+
+        if (point == null)
+            return false;
+
+        GameObject prefab = enemyPrefabs[
+            UnityEngine.Random.Range(0, enemyPrefabs.Length)
+        ];
+
+        if (prefab == null)
+        {
+            Debug.LogWarning(
+                "EnemySpawner: Enemy prefab is null."
+            );
+            return false;
+        }
+
+        GameObject enemy = Instantiate(
+            prefab,
+            point.position,
+            point.rotation
+        );
+
+        EnemyHealth health =
+            enemy.GetComponent<EnemyHealth>();
+
+        if (health == null)
+        {
+            Debug.LogError(
+                "EnemySpawner: Spawned enemy has no EnemyHealth."
+            );
+
+            Destroy(enemy);
+            return false;
+        }
+
+        aliveEnemies.Add(health);
+        health.OnDied += attacker => HandleEnemyDied(health);
+
+        OnEnemySpawned?.Invoke(health);
+
+        Debug.Log(
+            $"Enemy spawned! Alive: {AliveCount}/{maxAliveEnemies}"
+        );
+
+        return true;
+    }
+
+    private void HandleEnemyDied(EnemyHealth health)
+    {
+        if (!aliveEnemies.Remove(health))
+            return;
+
+        OnEnemyDied?.Invoke(health);
+
+        Debug.Log(
+            $"Enemy died! Alive: {AliveCount}/{maxAliveEnemies}"
+        );
+
+        if (isSpawning)
+        {
+            Coroutine routine = StartCoroutine(
+                RespawnAfterCooldown()
+            );
+
+            respawnCoroutines.Add(routine);
+        }
+    }
+
+    private IEnumerator RespawnAfterCooldown()
+    {
+        yield return new WaitForSeconds(
+            Mathf.Max(0f, respawnCooldown)
+        );
+
+        while (isSpawning &&
+               aliveEnemies.Count < maxAliveEnemies)
+        {
+            if (TrySpawnEnemy())
+                yield break;
+
+            yield return new WaitForSeconds(
+                Mathf.Max(0.1f, retryInterval)
+            );
+        }
     }
 
     private Transform FindAvailableSpawnPoint()
     {
-        // 隨機決定從哪個 Spawn Point 開始檢查
-        int startIndex =
-            UnityEngine.Random.Range(0, spawnPoints.Length);
+        int startIndex = UnityEngine.Random.Range(
+            0, spawnPoints.Length
+        );
 
         for (int i = 0; i < spawnPoints.Length; i++)
         {
-            int index = (startIndex + i) % spawnPoints.Length;
+            int index =
+                (startIndex + i) % spawnPoints.Length;
 
             Transform point = spawnPoints[index];
 
@@ -140,12 +207,31 @@ public class EnemySpawner : MonoBehaviour
             );
 
             if (!occupied)
-            {
                 return point;
-            }
         }
 
         return null;
+    }
+
+    public void StopSpawning()
+    {
+        isSpawning = false;
+
+        if (initialSpawnCoroutine != null)
+        {
+            StopCoroutine(initialSpawnCoroutine);
+            initialSpawnCoroutine = null;
+        }
+
+        foreach (Coroutine routine in respawnCoroutines)
+        {
+            if (routine != null)
+                StopCoroutine(routine);
+        }
+
+        respawnCoroutines.Clear();
+
+        Debug.Log("EnemySpawner stopped.");
     }
 
     private void OnDrawGizmosSelected()
@@ -157,13 +243,13 @@ public class EnemySpawner : MonoBehaviour
 
         foreach (Transform point in spawnPoints)
         {
-            if (point == null)
-                continue;
-
-            Gizmos.DrawWireSphere(
-                point.position,
-                checkRadius
-            );
+            if (point != null)
+            {
+                Gizmos.DrawWireSphere(
+                    point.position,
+                    checkRadius
+                );
+            }
         }
     }
 }
