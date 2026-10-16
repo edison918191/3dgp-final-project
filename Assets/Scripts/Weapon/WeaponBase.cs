@@ -87,7 +87,25 @@ public abstract class WeaponBase : MonoBehaviour
 
             if (target != null)
             {
-                target.TakeDamage(shotDamage, owner);
+                float finalDamage = shotDamage;
+
+                if (owner != null)
+                {
+                    PlayerStats playerStats = owner.GetComponent<PlayerStats>();
+
+                    if (playerStats != null)
+                    {
+                        finalDamage += playerStats.DamageBonus;
+                    }
+                }
+
+                target.TakeDamage(finalDamage, owner);
+
+                Debug.Log(
+                    $"Weapon Damage: {shotDamage}, " +
+                    $"Bonus: {finalDamage - shotDamage}, " +
+                    $"Final Damage: {finalDamage}"
+                );
             }
         }
     }

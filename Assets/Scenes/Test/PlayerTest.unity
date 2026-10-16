@@ -3223,6 +3223,70 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfeec66329c404a7ab1416d1bf4d7ce6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+--- !u!114 &2125757101 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1572278079077007386, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
+  m_PrefabInstance: {fileID: 6381337870622308142}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326994844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d0c26bd4457640d189101efc2fb09d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
+--- !u!114 &2125757102 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6519372935333145723, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
+  m_PrefabInstance: {fileID: 6381337870622308142}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326994844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a07b8049859a140a1ad2f716c24503e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStamina
+--- !u!114 &2125757103 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 437129175106920624, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
+  m_PrefabInstance: {fileID: 6381337870622308142}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326994844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8426cea28224547b5b19d69f104d5b2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+--- !u!114 &2125757107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326994844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e4252e1691345a2981b59859226ef9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  playerExperience: {fileID: 2125757101}
+  playerHealth: {fileID: 2125757103}
+  playerStamina: {fileID: 2125757102}
+  healthPerLevel: 10
+  staminaPerLevel: 5
+  damagePerLevel: 5
+--- !u!114 &2125757108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326994844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eec0d4e0dc2c745dd919b73c650f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLevelTester
+  playerExperience: {fileID: 2125757101}
 --- !u!1001 &4671584898468809291
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3364,6 +3428,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6149731499094968302, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2125757099}
+    - targetCorrespondingSourceObject: {fileID: 6149731499094968302, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2125757107}
+    - targetCorrespondingSourceObject: {fileID: 6149731499094968302, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2125757108}
   m_SourcePrefab: {fileID: 100100000, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

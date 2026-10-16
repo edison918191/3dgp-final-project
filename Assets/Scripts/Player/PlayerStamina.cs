@@ -127,4 +127,25 @@ public class PlayerStamina : MonoBehaviour
 
         return !isExhausted;
     }
+
+    public void IncreaseMaxStamina(float amount)
+    {
+        if (amount <= 0f)
+            return;
+
+        maxStamina += amount;
+
+        // 升級時，同時增加目前 Stamina
+        currentStamina = Mathf.Min(
+            currentStamina + amount,
+            maxStamina
+        );
+
+        Debug.Log(
+            $"Max Stamina increased by {amount}. " +
+            $"Stamina: {currentStamina}/{maxStamina}"
+        );
+
+        OnStaminaChanged?.Invoke(currentStamina, maxStamina);
+    }
 }
