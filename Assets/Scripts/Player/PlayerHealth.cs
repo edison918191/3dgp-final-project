@@ -73,6 +73,24 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
+    public void IncreaseMaxHealth(float amount)
+    {
+        if (isDead || amount <= 0f)
+            return;
+
+        maxHealth += amount;
+
+        // 升級時，同時增加目前 HP
+        currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+
+        Debug.Log(
+            $"Max HP increased by {amount}. " +
+            $"Health: {currentHealth}/{maxHealth}"
+        );
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
+
     private void Die()
     {
         if (isDead)
