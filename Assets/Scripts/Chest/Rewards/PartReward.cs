@@ -11,7 +11,7 @@ public class PartReward : ChestRewardData
     public override void GiveReward(GameObject player)
     {
         LevelManager levelManager =
-            FindFirstObjectByType<LevelManager>();
+            Object.FindAnyObjectByType<LevelManager>();
 
         if (levelManager == null)
         {
