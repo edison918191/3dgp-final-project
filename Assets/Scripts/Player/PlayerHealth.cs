@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System;
 
@@ -10,21 +9,25 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private float currentHealth;
     private bool isDead;
 
-    // 提供其他 Script 讀取生命值
+    [Header("Auto Medkit Settings")]
+    [SerializeField] private float autoHealThreshold = 30f;
+    [SerializeField] private float medkitHealAmount = 50f;
+
+    private PlayerMedkitInventory medkitInventory;
+
     public float MaxHealth => maxHealth;
     public float CurrentHealth => currentHealth;
     public bool IsDead => isDead;
 
-    // 血量改變時通知 UI
     public event Action<float, float> OnHealthChanged;
-
-    // 玩家死亡時通知其他系統
     public event Action OnDied;
 
     private void Awake()
     {
         maxHealth = Mathf.Max(1f, maxHealth);
         currentHealth = maxHealth;
+
+        medkitInventory = GetComponent<PlayerMedkitInventory>();
     }
 
     private void Start()
@@ -37,22 +40,49 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (isDead || damage <= 0f)
             return;
 
-        currentHealth = Mathf.Max(
-            currentHealth - damage,
-            0f
-        );
+        currentHealth = Mathf.Max(currentHealth - damage, 0f);
 
         Debug.Log(
             $"Player took {damage} damage. " +
             $"Health: {currentHealth}/{maxHealth}"
         );
 
+        // 先檢查是否需要自動使用補血包
+        TryAutoUseMedkit();
+
+        // 通知 UI 更新最終血量
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
+        // 補血後仍然沒有 HP 才死亡
         if (currentHealth <= 0f)
         {
             Die();
         }
+    }
+
+    private void TryAutoUseMedkit()
+    {
+        if (medkitInventory == null)
+            return;
+
+        if (currentHealth > autoHealThreshold)
+            return;
+
+        if (medkitHealAmount <= 0f)
+            return;
+
+        if (!medkitInventory.TryUseMedkit())
+            return;
+
+        currentHealth = Mathf.Min(
+            currentHealth + medkitHealAmount,
+            maxHealth
+        );
+
+        Debug.Log(
+            $"Auto Medkit activated! " +
+            $"Health: {currentHealth}/{maxHealth}"
+        );
     }
 
     public void Heal(float amount)
@@ -80,8 +110,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         maxHealth += amount;
 
-        // 升級時，同時增加目前 HP
-        currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+        currentHealth = Mathf.Min(
+            currentHealth + amount,
+            maxHealth
+        );
 
         Debug.Log(
             $"Max HP increased by {amount}. " +

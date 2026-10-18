@@ -212,9 +212,9 @@ MonoBehaviour:
     m_Bits: 1
   dashCooldown: 5
   chargeDuration: 1
-  dashSpeed: 20
+  dashSpeed: 15
   dashDuration: 0.5
   dashDamage: 20
-  hitRadius: 1
+  hitRadius: 1.2
   recoveryDuration: 1
   currentState: 0
