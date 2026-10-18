@@ -2222,6 +2222,10 @@ PrefabInstance:
       propertyPath: dashSpeed
       value: 15
       objectReference: {fileID: 0}
+    - target: {fileID: 4609921230010495353, guid: 6d583437f51d94b7bb8eaca67be84cba, type: 3}
+      propertyPath: hitRadius
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 6181134129695557890, guid: 6d583437f51d94b7bb8eaca67be84cba, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.07
