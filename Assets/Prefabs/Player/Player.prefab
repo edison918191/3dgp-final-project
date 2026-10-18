@@ -197,6 +197,7 @@ GameObject:
   - component: {fileID: 1413276216558700724}
   - component: {fileID: 5877416378809400323}
   - component: {fileID: 8293784305260084765}
+  - component: {fileID: -4551393997023692112}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -454,6 +455,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMedkitInventory
   startingMedkits: 0
   currentMedkits: 0
+--- !u!114 &-4551393997023692112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6149731499094968302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dcf367f9efcb4e4fafb1bb0ec1f00d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerPlatformFollower
+  groundCheckDistance: 0.3
+  platformLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &6756642743209841705
 GameObject:
   m_ObjectHideFlags: 0
