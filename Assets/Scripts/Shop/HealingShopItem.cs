@@ -6,27 +6,26 @@ using UnityEngine;
 )]
 public class HealingShopItem : ShopItem
 {
-    [Header("Healing")]
-    [SerializeField] private float healAmount = 50f;
-
     public override bool CanPurchase(GameObject buyer)
     {
         PlayerHealth health = buyer.GetComponent<PlayerHealth>();
+        PlayerMedkitInventory inventory =
+            buyer.GetComponent<PlayerMedkitInventory>();
 
-        if (health == null || health.IsDead)
-            return false;
-
-        return true;
+        return health != null &&
+               !health.IsDead &&
+               inventory != null &&
+               inventory.CurrentMedkits < int.MaxValue;
     }
 
     public override bool ApplyPurchase(GameObject buyer)
     {
-        PlayerHealth health = buyer.GetComponent<PlayerHealth>();
-
-        if (health == null || health.IsDead)
+        if (!CanPurchase(buyer))
             return false;
 
-        health.Heal(healAmount);
-        return true;
+        PlayerMedkitInventory inventory =
+            buyer.GetComponent<PlayerMedkitInventory>();
+
+        return inventory.AddMedkit();
     }
 }

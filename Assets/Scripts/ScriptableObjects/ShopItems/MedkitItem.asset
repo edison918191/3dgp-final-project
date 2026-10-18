@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: MedkitItem
   m_EditorClassIdentifier: Assembly-CSharp::HealingShopItem
   itemName: Medkit
-  description: Restore 50 HP
+  description: Automatically restores 50 HP when HP is 30 or below
   icon: {fileID: 0}
   price: 30
-  healAmount: 50
