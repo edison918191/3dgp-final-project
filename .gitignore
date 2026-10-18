@@ -109,3 +109,9 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
 .vscode/.DS_Store
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
