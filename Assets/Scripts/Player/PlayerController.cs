@@ -11,6 +11,9 @@ public class PlayerController : MonoBehaviour
     public Transform playerModel;
     public PlayerCamera playerCamera;
 
+    [Header("Animation")]
+    [SerializeField] private Animator playerAnimator;
+
     [Header("Movement")]
     public float moveSpeed = 5f;
     public float sprintSpeed = 8f;
@@ -34,6 +37,13 @@ public class PlayerController : MonoBehaviour
     private CharacterController controller;
     private PlayerInput playerInput;
     private InputAction sprintAction;
+    private InputAction aimAction;
+    private InputAction fireAction;
+
+    [Header("Fire Animation")]
+    [SerializeField] private float fireAimDuration = 0.25f;
+
+    private float fireAimUntil;
     
 
     private PlayerHealth playerHealth;
@@ -43,6 +53,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveInput;
     private float verticalVelocity;
     private bool isSprinting;
+    private bool isAiming;
 
     private bool isDodging;
     private float dodgeTimer;
@@ -58,7 +69,31 @@ public class PlayerController : MonoBehaviour
         playerHealth = GetComponent<PlayerHealth>();
         playerStamina = GetComponent<PlayerStamina>();
 
+        if (playerAnimator == null)
+        {
+            playerAnimator = GetComponentInChildren<Animator>();
+        }
+
+        if (playerAnimator == null)
+        {
+            Debug.LogError("找不到 Player Animator！");
+        }
+
         sprintAction = playerInput.actions.FindAction("Player/Sprint");
+
+        aimAction = playerInput.actions.FindAction("Player/Aim");
+
+        fireAction = playerInput.actions.FindAction("Player/Fire");
+
+        if (fireAction == null)
+        {
+            Debug.LogError("找不到 Player/Fire Action！");
+        }
+
+        if (aimAction == null)
+        {
+            Debug.LogError("找不到 Player/Aim Action！");
+        }
         
 
         
@@ -77,6 +112,14 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         BindCamera();
+
+        if (playerAnimator != null)
+        {
+            playerAnimator.SetBool(
+                "IsGrounded",
+                controller.isGrounded
+            );
+        }
     }
 
     private void Update()
@@ -103,6 +146,28 @@ public class PlayerController : MonoBehaviour
         bool wantsSprint = sprintAction != null &&
                    sprintAction.IsPressed();
 
+        // 右鍵瞄準
+        isAiming = aimAction != null && aimAction.IsPressed();
+
+        // 左鍵點擊時，短暫維持瞄準動畫
+        if (fireAction != null && fireAction.WasPressedThisFrame())
+        {
+            fireAimUntil = Time.time + fireAimDuration;
+        }
+
+        // 左鍵持續按住
+        bool isFiring = fireAction != null && fireAction.IsPressed();
+
+        // 右鍵或左鍵都可以觸發瞄準動畫
+        bool shouldPlayAimAnimation =
+            isAiming || isFiring || Time.time < fireAimUntil;
+
+        // 只有右鍵才會拉近鏡頭
+        if (playerCamera != null)
+        {
+            playerCamera.SetAiming(isAiming);
+        }
+
         bool isMoving = GetMoveDirection().sqrMagnitude > 0.001f;
 
         isSprinting = false;
@@ -123,6 +188,7 @@ public class PlayerController : MonoBehaviour
 
         Move();
         UpdateState();
+        UpdateAnimation(shouldPlayAimAnimation);
     }
 
     private Vector3 GetMoveDirection()
@@ -161,6 +227,11 @@ public class PlayerController : MonoBehaviour
             if (dodgeTimer <= 0f)
             {
                 isDodging = false;
+
+                if (playerAnimator != null)
+                {
+                    playerAnimator.SetBool("IsDodging", false);
+                }
             }
         }
 
@@ -175,19 +246,38 @@ public class PlayerController : MonoBehaviour
             currentSpeed = dodgeSpeed;
         }
 
-        // 玩家模型朝移動方向旋轉
-        if (moveDirection.sqrMagnitude > 0.001f &&
-            playerModel != null)
+        
+        if (playerModel != null)
         {
-            Quaternion targetRotation =
-                Quaternion.LookRotation(moveDirection);
+            bool isFiring = fireAction != null && fireAction.IsPressed();
 
-            playerModel.rotation = Quaternion.Slerp(
-                playerModel.rotation,
-                targetRotation,
-                rotationSpeed * Time.deltaTime
-            );
+            Vector3 facingDirection = Vector3.zero;
+
+            if ((isFiring || isAiming) && cameraTransform != null)
+            {
+                // 射擊或瞄準時，面向相機前方
+                facingDirection = cameraTransform.forward;
+                facingDirection.y = 0f;
+            }
+            else if (moveDirection.sqrMagnitude > 0.001f)
+            {
+                // 一般移動時，面向移動方向
+                facingDirection = moveDirection;
+            }
+
+            if (facingDirection.sqrMagnitude > 0.001f)
+            {
+                Quaternion targetRotation =
+                    Quaternion.LookRotation(facingDirection.normalized);
+
+                playerModel.rotation = Quaternion.Slerp(
+                    playerModel.rotation,
+                    targetRotation,
+                    rotationSpeed * Time.deltaTime
+                );
+            }
         }
+
 
         // 地面偵測
         if (controller.isGrounded && verticalVelocity < 0f)
@@ -262,6 +352,12 @@ public class PlayerController : MonoBehaviour
             verticalVelocity = Mathf.Sqrt(
                 jumpHeight * -2f * gravity
             );
+
+            if (playerAnimator != null)
+            {
+                playerAnimator.SetBool("IsGrounded", false);
+                playerAnimator.SetTrigger("Jump");
+            }
         }
     }
 
@@ -296,6 +392,13 @@ public class PlayerController : MonoBehaviour
         isDodging = true;
         dodgeTimer = dodgeDuration;
         nextDodgeTime = Time.time + dodgeCooldown;
+
+        // 播放 Dodge 動畫
+        if (playerAnimator != null)
+        {
+            playerAnimator.SetBool("IsDodging", true);
+            playerAnimator.SetTrigger("Dodge");
+        }
     }
 
     public void OnSwitchView(InputValue value)
@@ -325,16 +428,43 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    
+
+    
     private void HandleDeath()
     {
         isDead = true;
 
+        // 停止玩家移動及操作
         moveInput = Vector2.zero;
         isSprinting = false;
         isDodging = false;
+        isAiming = false;
+
+        fireAimUntil = 0f;
+
+        // 停止右鍵瞄準鏡頭
+        if (playerCamera != null)
+        {
+            playerCamera.SetAiming(false);
+        }
+
+        // 播放死亡動畫
+        if (playerAnimator != null)
+        {
+            playerAnimator.SetBool("IsAiming", false);
+            playerAnimator.SetBool("IsDodging", false);
+
+            playerAnimator.ResetTrigger("Jump");
+            playerAnimator.ResetTrigger("Dodge");
+
+            playerAnimator.SetFloat("Speed", 0f);
+            playerAnimator.SetBool("IsDead", true);
+        }
 
         ChangeState(PlayerState.Dead);
     }
+
 
     private void BindCamera()
     {
@@ -372,4 +502,35 @@ public class PlayerController : MonoBehaviour
             playerModel
         );
     }
+
+    
+    
+    
+    private void UpdateAnimation(bool shouldPlayAimAnimation)
+    {
+        if (playerAnimator == null)
+            return;
+
+        float speed = 0f;
+
+        if (isSprinting)
+        {
+            speed = 2f;
+        }
+        else if (GetMoveDirection().sqrMagnitude > 0.001f)
+        {
+            speed = 1f;
+        }
+
+        playerAnimator.SetFloat("Speed", speed);
+        playerAnimator.SetBool("IsAiming", shouldPlayAimAnimation);
+
+        playerAnimator.SetBool(
+            "IsGrounded",
+            controller.isGrounded
+        );
+    }
+
+
+
 }

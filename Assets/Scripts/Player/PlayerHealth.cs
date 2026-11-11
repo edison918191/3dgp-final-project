@@ -20,6 +20,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public bool IsDead => isDead;
 
     public event Action<float, float> OnHealthChanged;
+    public event Action OnDamaged;
     public event Action OnDied;
 
     private void Awake()
@@ -41,6 +42,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             return;
 
         currentHealth = Mathf.Max(currentHealth - damage, 0f);
+
+        // 通知受傷特效
+        OnDamaged?.Invoke();
 
         Debug.Log(
             $"Player took {damage} damage. " +

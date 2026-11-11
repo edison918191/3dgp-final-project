@@ -68,6 +68,7 @@ public abstract class WeaponBase : MonoBehaviour
 
     protected abstract void PerformAttack();
 
+    
     protected void ShootRaycast(float shotDamage)
     {
         if (playerCamera == null)
@@ -78,7 +79,10 @@ public abstract class WeaponBase : MonoBehaviour
             playerCamera.transform.forward
         );
 
-        if (Physics.Raycast(ray, out RaycastHit hit, range))
+        // 排除 Player Layer，避免射擊命中自己
+        int hitMask = ~LayerMask.GetMask("Player");
+
+        if (Physics.Raycast(ray, out RaycastHit hit, range, hitMask))
         {
             Debug.Log("Hit: " + hit.collider.name);
 
@@ -87,11 +91,19 @@ public abstract class WeaponBase : MonoBehaviour
 
             if (target != null)
             {
+                // 額外保護：不允許傷害武器持有者
+                if (owner != null &&
+                    hit.collider.transform.root == owner.transform.root)
+                {
+                    return;
+                }
+
                 float finalDamage = shotDamage;
 
                 if (owner != null)
                 {
-                    PlayerStats playerStats = owner.GetComponent<PlayerStats>();
+                    PlayerStats playerStats =
+                        owner.GetComponent<PlayerStats>();
 
                     if (playerStats != null)
                     {
@@ -109,6 +121,7 @@ public abstract class WeaponBase : MonoBehaviour
             }
         }
     }
+
 
     public virtual void Reload()
     {

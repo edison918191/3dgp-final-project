@@ -23,13 +23,28 @@ public class PlayerCamera : MonoBehaviour
     [Header("View Mode")]
     public bool isFirstPerson = false;
 
+    [Header("Aim Settings")]
+    public float aimCameraDistance = 2f;
+    public float aimSmoothSpeed = 8f;
+
+    [Header("Shoulder Offset")]
+    public float normalShoulderOffset = 0.5f;
+    public float aimShoulderOffset = 1.0f;
+
+    private float currentShoulderOffset;
+
     private float yaw;
     private float pitch;
+
+    private bool isAiming;
+    private float currentCameraDistance;
 
     private void Start()
     {
         if (target != null)
             yaw = target.eulerAngles.y;
+
+        currentCameraDistance = cameraDistance;
 
         UpdatePlayerModelVisibility();
 
@@ -57,38 +72,91 @@ public class PlayerCamera : MonoBehaviour
             transform.position = cameraPivot.position;
             transform.rotation = rotation;
         }
+        
         else
         {
-            Vector3 direction = rotation * Vector3.back;
-            float actualDistance = cameraDistance;
+            float targetDistance = isAiming
+                ? aimCameraDistance
+                : cameraDistance;
 
-            if (Physics.SphereCast(
-                cameraPivot.position,
-                collisionRadius,
-                direction,
-                out RaycastHit hit,
-                cameraDistance,
-                collisionLayers,
-                QueryTriggerInteraction.Ignore))
+            float targetShoulderOffset = isAiming
+                ? aimShoulderOffset
+                : normalShoulderOffset;
+
+            float smoothFactor =
+                1f - Mathf.Exp(-aimSmoothSpeed * Time.deltaTime);
+
+            // 平滑調整鏡頭距離
+            currentCameraDistance = Mathf.Lerp(
+                currentCameraDistance,
+                targetDistance,
+                smoothFactor
+            );
+
+            // 平滑調整鏡頭左右位置
+            currentShoulderOffset = Mathf.Lerp(
+                currentShoulderOffset,
+                targetShoulderOffset,
+                smoothFactor
+            );
+
+            // 鏡頭旋轉
+            Vector3 direction = rotation * Vector3.back;
+
+            // 以角色為中心，向右偏移鏡頭
+            Vector3 shoulderOffset =
+                rotation * Vector3.right * currentShoulderOffset;
+
+            Vector3 pivotPosition = cameraPivot.position;
+
+            // 理想鏡頭位置
+            Vector3 desiredPosition =
+                pivotPosition +
+                shoulderOffset +
+                direction * currentCameraDistance;
+
+            // 從角色位置朝鏡頭位置偵測障礙物
+            Vector3 cameraVector = desiredPosition - pivotPosition;
+            float cameraLength = cameraVector.magnitude;
+
+            if (cameraLength > 0.001f &&
+                Physics.SphereCast(
+                    pivotPosition,
+                    collisionRadius,
+                    cameraVector.normalized,
+                    out RaycastHit hit,
+                    cameraLength,
+                    collisionLayers,
+                    QueryTriggerInteraction.Ignore))
             {
-                actualDistance = Mathf.Max(
+                float safeDistance = Mathf.Max(
                     0f,
                     hit.distance - collisionOffset
                 );
+
+                desiredPosition =
+                    pivotPosition +
+                    cameraVector.normalized * safeDistance;
             }
 
-            transform.position =
-                cameraPivot.position + direction * actualDistance;
-
+            transform.position = desiredPosition;
             transform.rotation = rotation;
         }
+
+    }
+
+    public void SetAiming(bool aiming)
+    {
+        isAiming = aiming;
     }
 
     public void ToggleView()
     {
         isFirstPerson = !isFirstPerson;
 
-        Debug.Log("ToggleView called! isFirstPerson = " + isFirstPerson);
+        Debug.Log(
+            "ToggleView called! isFirstPerson = " + isFirstPerson
+        );
 
         UpdatePlayerModelVisibility();
     }
@@ -116,8 +184,8 @@ public class PlayerCamera : MonoBehaviour
         if (playerModel == null)
             return;
 
-        // 避免誤將 Player 根物件停用
-        if (target != null && playerModel == target.gameObject)
+        if (target != null &&
+            playerModel == target.gameObject)
         {
             Debug.LogError(
                 "Player Model 不可以指向 Player 根物件！"
