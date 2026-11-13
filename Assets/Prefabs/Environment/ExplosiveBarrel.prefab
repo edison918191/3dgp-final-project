@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: fbef650560e464896892aca08319d47d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -127,11 +127,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bc281815b3724e0e9c175b925bd682c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExplosiveBarrel
-  maxHealth: 30
+  maxHealth: 5
   explosionDamage: 50
   explosionRadius: 5
   damageLayers:
     serializedVersion: 2
     m_Bits: 193
   explosionEffect: {fileID: 0}
-  explosionSound: {fileID: 0}
+  explosionSound: {fileID: 8300000, guid: cc470aae1d4ef47b9b3869f6372b7de2, type: 3}

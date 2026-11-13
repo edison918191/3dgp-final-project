@@ -49,6 +49,9 @@ public class ShopUI : MonoBehaviour
             Destroy(child.gameObject);
         }
 
+        Debug.Log("Shop Item Count: " + currentShop.Items.Count);
+        Debug.Log("Item Container: " + itemContainer.name);
+        Debug.Log("Item Prefab: " + itemButtonPrefab.name);
         // 根據 ShopController 的商品清單產生按鈕
         for (int i = 0; i < currentShop.Items.Count; i++)
         {
@@ -58,6 +61,9 @@ public class ShopUI : MonoBehaviour
                 continue;
 
             ShopItemUI itemUI = Instantiate(itemButtonPrefab, itemContainer);
+            
+            Debug.Log("Created Shop Item: " + itemUI.name);
+
             itemUI.Setup(item, i, this);
         }
 

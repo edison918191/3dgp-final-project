@@ -8,6 +8,10 @@ public class MovingPlatform : MonoBehaviour
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private float waitTime = 1f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip movingSound;
+
     public Vector3 DeltaMovement { get; private set; }
 
     private Vector3 startPosition;
@@ -20,6 +24,14 @@ public class MovingPlatform : MonoBehaviour
         startPosition = transform.position;
         endPosition = startPosition + moveOffset;
         targetPosition = endPosition;
+
+        if (audioSource != null)
+        {
+            audioSource.playOnAwake = false;
+            audioSource.loop = true;
+            audioSource.spatialBlend = 0f;
+            audioSource.clip = movingSound;
+        }
     }
 
     private void Update()
@@ -30,6 +42,8 @@ public class MovingPlatform : MonoBehaviour
         {
             waitTimer -= Time.deltaTime;
             DeltaMovement = Vector3.zero;
+
+            StopMovingSound();
             return;
         }
 
@@ -41,12 +55,44 @@ public class MovingPlatform : MonoBehaviour
 
         DeltaMovement = transform.position - previousPosition;
 
+        // 平台正在移動時播放音效
+        if (DeltaMovement.sqrMagnitude > 0.00000001f)
+        {
+            PlayMovingSound();
+        }
+        else
+        {
+            StopMovingSound();
+        }
+
         if (Vector3.Distance(transform.position, targetPosition) < 0.01f)
         {
             targetPosition =
                 targetPosition == endPosition ? startPosition : endPosition;
 
             waitTimer = waitTime;
+
+            // 抵達終點後停止音效
+            StopMovingSound();
+        }
+    }
+
+    private void PlayMovingSound()
+    {
+        if (audioSource == null || movingSound == null)
+            return;
+
+        if (!audioSource.isPlaying)
+        {
+            audioSource.Play();
+        }
+    }
+
+    private void StopMovingSound()
+    {
+        if (audioSource != null && audioSource.isPlaying)
+        {
+            audioSource.Stop();
         }
     }
 

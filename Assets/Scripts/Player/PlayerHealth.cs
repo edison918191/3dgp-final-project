@@ -15,6 +15,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private PlayerMedkitInventory medkitInventory;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private AudioClip deathSound;
+
     public float MaxHealth => maxHealth;
     public float CurrentHealth => currentHealth;
     public bool IsDead => isDead;
@@ -45,6 +50,14 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         // 通知受傷特效
         OnDamaged?.Invoke();
+
+        // 播放玩家受傷音效
+        if (currentHealth > 0f &&
+            audioSource != null &&
+            hurtSound != null)
+        {
+            audioSource.PlayOneShot(hurtSound);
+        }
 
         Debug.Log(
             $"Player took {damage} damage. " +
@@ -127,6 +140,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
+    
     private void Die()
     {
         if (isDead)
@@ -136,8 +150,15 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         Debug.Log("Player Died!");
 
+        // 播放玩家死亡音效
+        if (audioSource != null && deathSound != null)
+        {
+            audioSource.PlayOneShot(deathSound);
+        }
+
         OnDied?.Invoke();
     }
+
 
     public void TakeDamage(float damage, GameObject attacker)
     {

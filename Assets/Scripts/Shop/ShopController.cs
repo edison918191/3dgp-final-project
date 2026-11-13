@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,6 +6,10 @@ public class ShopController : MonoBehaviour
 {
     [Header("Shop Items")]
     [SerializeField] private List<ShopItem> items = new List<ShopItem>();
+
+    [Header("Purchase Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip purchaseSound;
 
     public IReadOnlyList<ShopItem> Items => items;
 
@@ -50,7 +55,15 @@ public class ShopController : MonoBehaviour
             return false;
         }
 
+        // 購買成功
         Debug.Log("Purchased: " + item.itemName);
+
+        // 播放購買成功音效
+        if (audioSource != null && purchaseSound != null)
+        {
+            audioSource.PlayOneShot(purchaseSound);
+        }
+
         return true;
     }
 

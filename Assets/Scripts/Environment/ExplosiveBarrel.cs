@@ -64,14 +64,30 @@ public class ExplosiveBarrel : MonoBehaviour, IDamageable
             Destroy(effect.gameObject, 5f);
         }
 
-        // 爆炸音效
+        
+        // 爆炸音效（2D）
         if (explosionSound != null)
         {
-            AudioSource.PlayClipAtPoint(
-                explosionSound,
-                transform.position
-            );
+            GameObject soundObject = new GameObject("ExplosionSound");
+
+            AudioSource source = soundObject.AddComponent<AudioSource>();
+
+            source.clip = explosionSound;
+            source.volume = 1f;
+            source.spatialBlend = 0f; // 2D 音效
+            source.playOnAwake = false;
+
+            source.Play();
+
+            Destroy(soundObject, explosionSound.length + 0.1f);
+
+            Debug.Log("Explosion Sound Played!");
         }
+        else
+        {
+            Debug.LogWarning("Explosion Sound is not assigned!");
+        }
+
 
         // 搜尋爆炸範圍內的 Collider
         Collider[] hits = Physics.OverlapSphere(
