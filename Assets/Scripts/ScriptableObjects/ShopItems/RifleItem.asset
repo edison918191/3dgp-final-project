@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponShopItem
   itemName: Rifle
   description: Automatic rifle
-  icon: {fileID: 0}
+  icon: {fileID: -9057444008558310320, guid: 13003a887f45f4551a5e9e368f6cd317, type: 3}
   price: 100
   weaponIndex: 1

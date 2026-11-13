@@ -9,6 +9,11 @@ public class BossHealthUI : MonoBehaviour
     [SerializeField] private TMP_Text bossNameText;
     [SerializeField] private RectTransform healthBarFill;
 
+    [Header("Boss Battle Music")]
+    [SerializeField] private AudioSource backgroundMusic;
+    [SerializeField] private AudioClip bossBGM;
+    [SerializeField, Range(0f, 1f)] private float bossBGMVolume = 0.3f;
+
     private float fullWidth;
 
     private void Awake()
@@ -45,6 +50,20 @@ public class BossHealthUI : MonoBehaviour
     public void Show()
     {
         gameObject.SetActive(true);
+
+        // Boss 血條出現時切換 Boss BGM
+        if (backgroundMusic != null && bossBGM != null)
+        {
+            if (backgroundMusic.clip != bossBGM ||
+                !backgroundMusic.isPlaying)
+            {
+                backgroundMusic.Stop();
+                backgroundMusic.clip = bossBGM;
+                backgroundMusic.volume = bossBGMVolume;
+                backgroundMusic.loop = true;
+                backgroundMusic.Play();
+            }
+        }
     }
 
     public void Hide()

@@ -11,6 +11,9 @@ public class WeaponManager : MonoBehaviour
 
     private List<WeaponBase> unlockedWeapons = new List<WeaponBase>();
 
+    [Header("Weapon Models")]
+    [SerializeField] private List<GameObject> weaponModels = new List<GameObject>();
+
     private int currentWeaponIndex = -1;
     private WeaponBase currentWeapon;
     private Camera playerCamera;
@@ -36,6 +39,12 @@ public class WeaponManager : MonoBehaviour
             weapon.gameObject.SetActive(false);
         }
 
+        foreach (GameObject model in weaponModels)
+        {
+            if (model != null)
+                model.SetActive(false);
+        }
+
         if (startingWeaponIndex >= 0 &&
             startingWeaponIndex < weapons.Count)
         {
@@ -45,7 +54,17 @@ public class WeaponManager : MonoBehaviour
 
     public void Fire()
     {
-        currentWeapon?.Fire();
+        Debug.Log("WeaponManager.Fire() called");
+
+        if (currentWeapon == null)
+        {
+            Debug.LogWarning("CurrentWeapon is NULL!");
+            return;
+        }
+
+        Debug.Log("Current Weapon: " + currentWeapon.name);
+
+        currentWeapon.Fire();
     }
 
     public void Reload()
@@ -94,7 +113,7 @@ public class WeaponManager : MonoBehaviour
         return true;
     }
 
-    // 裝備已解鎖的武器
+    
     public void EquipWeapon(int index)
     {
         if (index < 0 || index >= unlockedWeapons.Count)
@@ -116,8 +135,28 @@ public class WeaponManager : MonoBehaviour
 
         currentWeapon.gameObject.SetActive(true);
 
+        // 隱藏所有武器模型
+        foreach (GameObject model in weaponModels)
+        {
+            if (model != null)
+                model.SetActive(false);
+        }
+
+        // 找出目前武器在原始 weapons List 中的 Index
+        int weaponIndex = weapons.IndexOf(currentWeapon);
+
+        // 顯示對應武器模型
+        if (weaponIndex >= 0 && weaponIndex < weaponModels.Count)
+        {
+            GameObject model = weaponModels[weaponIndex];
+
+            if (model != null)
+                model.SetActive(true);
+        }
+
         Debug.Log("Equipped: " + currentWeapon.name);
     }
+
 
     // 檢查武器是否已解鎖
     public bool IsWeaponUnlocked(int weaponIndex)
@@ -130,4 +169,30 @@ public class WeaponManager : MonoBehaviour
         return weapon != null &&
                unlockedWeapons.Contains(weapon);
     }
+
+
+    public bool AddWeaponAmmo(int weaponIndex, int amount)
+    {
+        if (weaponIndex < 0 || weaponIndex >= weapons.Count)
+            return false;
+
+        if (amount <= 0)
+            return false;
+
+        WeaponBase weapon = weapons[weaponIndex];
+
+        if (weapon == null)
+            return false;
+
+        if (!IsWeaponUnlocked(weaponIndex))
+        {
+            Debug.Log("Weapon is not unlocked!");
+            return false;
+        }
+
+        weapon.AddReserveAmmo(amount);
+
+        return true;
+    }
+
 }

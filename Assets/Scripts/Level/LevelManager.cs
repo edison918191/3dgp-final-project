@@ -5,7 +5,7 @@ using UnityEngine;
 public class LevelManager : MonoBehaviour
 {
     [Header("Enemy Tracking")]
-    [SerializeField] private EnemySpawner enemySpawner;
+    [SerializeField] private EnemySpawner[] enemySpawners;
     [SerializeField] private int requiredKills = 10;
 
     private int killCount;
@@ -34,25 +34,29 @@ public class LevelManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (enemySpawner != null)
+        if (enemySpawners == null)
+            return;
+
+        foreach (EnemySpawner spawner in enemySpawners)
         {
-            enemySpawner.OnEnemyDied += HandleEnemyDied;
+            if (spawner != null)
+            {
+                spawner.OnEnemyDied += HandleEnemyDied;
+            }
         }
     }
 
     private void Start()
     {
-        if (enemySpawner == null)
+        if (enemySpawners == null || enemySpawners.Length == 0)
         {
             Debug.LogError(
-                "LevelManager: EnemySpawner is not assigned!"
+                "LevelManager: No EnemySpawners assigned!"
             );
             return;
         }
 
-        Debug.Log(
-            $"Kill Objective: 0/{requiredKills}"
-        );
+        Debug.Log($"Kill Objective: 0/{requiredKills}");
 
         if (requiredKills <= 0)
         {
@@ -62,9 +66,15 @@ public class LevelManager : MonoBehaviour
 
     private void OnDisable()
     {
-        if (enemySpawner != null)
+        if (enemySpawners == null)
+            return;
+
+        foreach (EnemySpawner spawner in enemySpawners)
         {
-            enemySpawner.OnEnemyDied -= HandleEnemyDied;
+            if (spawner != null)
+            {
+                spawner.OnEnemyDied -= HandleEnemyDied;
+            }
         }
     }
 

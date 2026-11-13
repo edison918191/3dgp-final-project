@@ -128,7 +128,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChestController
   currentState: 0
-  reward: {fileID: 0}
+  reward: {fileID: 11400000, guid: b2f9344c9897f44bab002dc42615fda4, type: 2}
+  openSound: {fileID: 8300000, guid: 30739db40f17f48d990f761389fc900a, type: 3}
+  openSoundVolume: 1
 --- !u!54 &4377310913762764435
 Rigidbody:
   m_ObjectHideFlags: 0

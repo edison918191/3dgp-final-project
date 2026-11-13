@@ -21,6 +21,25 @@ public abstract class WeaponBase : MonoBehaviour
     [SerializeField] protected int reserveAmmo = 48;
     [SerializeField] protected float reloadTime = 2f;
 
+    [SerializeField] protected bool infiniteAmmo = false;
+
+    [Header("Muzzle Flash")]
+    [SerializeField] private ParticleSystem muzzleFlash;
+
+    [Header("Hit Effects")]
+    [SerializeField] private ParticleSystem hitEffectPrefab;
+    [SerializeField] private float hitEffectLifetime = 2f;
+
+    [Header("Audio")]
+    [SerializeField] protected AudioSource audioSource;
+    [SerializeField] protected AudioClip reloadSound;
+
+    [Header("Empty Ammo Audio")]
+    [SerializeField] protected AudioClip emptyAmmoSound;
+    [SerializeField] protected float emptyAmmoSoundCooldown = 0.2f;
+
+    private float nextEmptyAmmoSoundTime;
+
     protected float nextFireTime;
     protected GameObject owner;
     protected Camera playerCamera;
@@ -31,9 +50,22 @@ public abstract class WeaponBase : MonoBehaviour
     public int CurrentAmmo => currentAmmo;
     public int MagazineSize => magazineSize;
     public int ReserveAmmo => reserveAmmo;
+    public bool InfiniteAmmo => infiniteAmmo;
+
+    public void AddReserveAmmo(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        reserveAmmo += amount;
+
+        Debug.Log($"{name}: Added {amount} reserve ammo. Total: {reserveAmmo}");
+    }
+
     public bool IsReloading => isReloading;
     public FireMode FireMode => fireMode;
 
+    
     public virtual void Initialize(GameObject weaponOwner, Camera camera)
     {
         owner = weaponOwner;
@@ -43,31 +75,58 @@ public abstract class WeaponBase : MonoBehaviour
         isReloading = false;
     }
 
+
+    
     public virtual void Fire()
     {
+        Debug.Log($"WeaponBase.Fire() called: {name}");
+
         if (isReloading)
+        {
+            Debug.Log("Cannot fire: Reloading");
             return;
+        }
 
         if (Time.time < nextFireTime)
+        {
+            Debug.Log("Cannot fire: Fire cooldown");
             return;
+        }
 
         if (currentAmmo <= 0)
         {
-            Debug.Log("Out of ammo!");
+            Debug.Log("Cannot fire: Magazine empty");
             return;
         }
 
         if (playerCamera == null)
+        {
+            Debug.LogError("Cannot fire: Player Camera is NULL!");
             return;
+        }
+
+        Debug.Log("Fire checks passed!");
 
         nextFireTime = Time.time + fireInterval;
         currentAmmo--;
 
+        if (muzzleFlash != null)
+        {
+            muzzleFlash.Stop(
+                true,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+
+            muzzleFlash.Play();
+        }
+
         PerformAttack();
     }
 
+
     protected abstract void PerformAttack();
 
+    
     
     protected void ShootRaycast(float shotDamage)
     {
@@ -86,18 +145,35 @@ public abstract class WeaponBase : MonoBehaviour
         {
             Debug.Log("Hit: " + hit.collider.name);
 
+            // 避免命中玩家自己的物件
+            if (owner != null &&
+                hit.collider.transform.root == owner.transform.root)
+            {
+                return;
+            }
+
+            // 在命中位置產生特效
+            if (hitEffectPrefab != null)
+            {
+                ParticleSystem effect = Instantiate(
+                    hitEffectPrefab,
+                    hit.point + hit.normal * 0.02f,
+                    Quaternion.FromToRotation(
+                        Vector3.forward,
+                        hit.normal
+                    )
+                );
+
+                effect.Play();
+
+                Destroy(effect.gameObject, hitEffectLifetime);
+            }
+
             IDamageable target =
                 hit.collider.GetComponentInParent<IDamageable>();
 
             if (target != null)
             {
-                // 額外保護：不允許傷害武器持有者
-                if (owner != null &&
-                    hit.collider.transform.root == owner.transform.root)
-                {
-                    return;
-                }
-
                 float finalDamage = shotDamage;
 
                 if (owner != null)
@@ -123,6 +199,7 @@ public abstract class WeaponBase : MonoBehaviour
     }
 
 
+
     public virtual void Reload()
     {
         if (isReloading)
@@ -131,7 +208,7 @@ public abstract class WeaponBase : MonoBehaviour
         if (currentAmmo >= magazineSize)
             return;
 
-        if (reserveAmmo <= 0)
+        if (!infiniteAmmo && reserveAmmo <= 0)
         {
             Debug.Log("No reserve ammo!");
             return;
@@ -146,13 +223,28 @@ public abstract class WeaponBase : MonoBehaviour
 
         Debug.Log($"{name}: Reloading...");
 
+        if (audioSource != null && reloadSound != null)
+        {
+            audioSource.PlayOneShot(reloadSound);
+        }
+
         yield return new WaitForSeconds(reloadTime);
 
+        
         int ammoNeeded = magazineSize - currentAmmo;
-        int ammoToLoad = Mathf.Min(ammoNeeded, reserveAmmo);
 
-        currentAmmo += ammoToLoad;
-        reserveAmmo -= ammoToLoad;
+        if (infiniteAmmo)
+        {
+            currentAmmo = magazineSize;
+        }
+        else
+        {
+            int ammoToLoad = Mathf.Min(ammoNeeded, reserveAmmo);
+
+            currentAmmo += ammoToLoad;
+            reserveAmmo -= ammoToLoad;
+        }
+
 
         isReloading = false;
         reloadCoroutine = null;
