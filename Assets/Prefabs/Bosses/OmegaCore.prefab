@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4000000000000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4000000000000000002}
+  - component: {fileID: 4000000000000000003}
+  - component: {fileID: 4000000000000000004}
+  m_Layer: 7
+  m_Name: OmegaCore
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4000000000000000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4000000000000000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &4000000000000000003
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4000000000000000001}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.2
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4000000000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4000000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b02b76408a2a4afba15c7bd61e6f81c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OmegaCoreAI
+  maxHealth: 1200
+  bossHealthCanvasPrefab: {fileID: 6663135659355104435, guid: 85d5b9410ff994992b944cfa7e4819c5, type: 3}
+  bossName: OMEGA Core
+  detectionRange: 35
+  attackSpacing: 2.5
+  initialProjectileDelay: 2
+  projectileCooldown: 5
+  projectileVolleyCount: 3
+  projectileDamage: 20
+  projectileSpeed: 12
+  projectileRange: 30
+  projectileSpread: 12
+  initialBeamDelay: 6
+  beamCooldown: 12
+  beamChargeDuration: 0.8
+  beamDuration: 2.5
+  beamDamagePerSecond: 20
+  beamDamageTick: 0.25
+  beamRange: 32
+  beamTurnSpeed: 25
+  beamWidth: 0.24
+  initialSummonDelay: 11
+  summonCooldown: 18
+  summonCount: 1
+  maxSummonedAtOnce: 4
+  summonRadius: 4
+  summonPrefabs:
+  - {fileID: 2465470723031848849, guid: 71b885a5f0a546649ed39f75dfbb9d22, type: 3}
+  - {fileID: 2465470723031848849, guid: 6a524ceea0f0448c88cae82ec04e0e11, type: 3}
+  - {fileID: 2465470723031848849, guid: bb0998838e394adbaea2981bdb15f424, type: 3}
+  coreMaterial: {fileID: 2100000, guid: 4bc39f85a2854a2b91d88d4b85dfb190, type: 2}
+  energyMaterial: {fileID: 2100000, guid: 92e724be5c7c497a8f39091614f37219, type: 2}
+  beamMaterial: {fileID: 2100000, guid: 6a7428dd6c724067b3934ec9292bf476, type: 2}
+  chargeColor: {r: 1, g: 0, b: 0, a: 1}
+  beamColor: {r: 0, g: 1, b: 1, a: 1}
+  currentState: 0
