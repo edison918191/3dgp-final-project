@@ -8,14 +8,33 @@ public class BossDaggerAttack : MonoBehaviour
     [SerializeField] private Transform throwPoint;
     [SerializeField] private GameObject daggerPrefab;
     [SerializeField] private Animator animator;
+    [SerializeField] private BossController bossController;
 
     [Header("Attack Settings")]
     [SerializeField] private float aimHeight = 1.2f;
+
+    [Header("Phase 2")]
+    [SerializeField] private float phase2DamageMultiplier = 1.5f;
+
+    private void Awake()
+    {
+        if (bossController == null)
+        {
+            bossController =
+                GetComponentInParent<BossController>();
+        }
+    }
 
     public void StartDaggerAttack()
     {
         if (player == null || throwPoint == null ||
             daggerPrefab == null || animator == null)
+            return;
+
+        if (bossController != null &&
+            (bossController.IsInvincible ||
+             bossController.CurrentState ==
+             BossController.BossState.Dead))
             return;
 
         animator.SetFloat("Speed", 0f);
@@ -27,6 +46,13 @@ public class BossDaggerAttack : MonoBehaviour
     {
         if (player == null || throwPoint == null ||
             daggerPrefab == null)
+            return;
+
+        // Prevent throwing during phase transition or death
+        if (bossController != null &&
+            (bossController.IsInvincible ||
+             bossController.CurrentState ==
+             BossController.BossState.Dead))
             return;
 
         Vector3 targetPosition =
@@ -51,6 +77,19 @@ public class BossDaggerAttack : MonoBehaviour
             dagger.GetComponent<BossDaggerProjectile>();
 
         if (projectile != null)
-            projectile.Initialize(gameObject);
+        {
+            float damageMultiplier = 1f;
+
+            if (bossController != null &&
+                bossController.IsPhase2)
+            {
+                damageMultiplier = phase2DamageMultiplier;
+            }
+
+            projectile.Initialize(
+                gameObject,
+                damageMultiplier
+            );
+        }
     }
 }

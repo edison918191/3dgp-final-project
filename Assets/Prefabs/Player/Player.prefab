@@ -493,6 +493,8 @@ MonoBehaviour:
   currentHealth: 0
   autoHealThreshold: 30
   medkitHealAmount: 50
+  medkitHealingEffect: {fileID: 8667296654619597430, guid: 54a5a8ef27cb1492b86e1de90658400d, type: 3}
+  healingEffectOffset: {x: 0, y: 0, z: 0}
   audioSource: {fileID: 1296341192451048466}
   hurtSound: {fileID: 8300000, guid: 71871e2f654b74111aafd078cda686dd, type: 3}
   deathSound: {fileID: 8300000, guid: 95431807bfc934e98a2a4af2e8a4c0aa, type: 3}

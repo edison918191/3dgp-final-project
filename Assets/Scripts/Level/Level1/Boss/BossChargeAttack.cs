@@ -9,6 +9,7 @@ public class BossChargeAttack : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private Animator animator;
     [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private BossMeleeAttack meleeAttack;
 
     [Header("Charge Settings")]
     [SerializeField] private float windupTime = 0.8f;
@@ -43,7 +44,6 @@ public class BossChargeAttack : MonoBehaviour
 
         // Phase 1: Windup
         animator.SetFloat("Speed", 0f);
-
         FacePlayer();
 
         yield return new WaitForSeconds(windupTime);
@@ -64,6 +64,7 @@ public class BossChargeAttack : MonoBehaviour
 
         // Phase 2: Charge
         animator.SetBool("IsCharging", true);
+
         float elapsed = 0f;
 
         while (elapsed < chargeDuration)
@@ -94,9 +95,21 @@ public class BossChargeAttack : MonoBehaviour
 
         // Phase 3: Sword Slash
         animator.SetFloat("Speed", 0f);
+
+        if (meleeAttack != null)
+        {
+            meleeAttack.PrepareChargeSlash();
+        }
+        else
+        {
+            Debug.LogError(
+                "Charge Attack: meleeAttack is NULL!"
+            );
+        }
+
         animator.SetTrigger("Attack");
 
-        // Animation Event in SwordSlash calls DealDamage()
+        // Animation Event calls DealDamage()
         yield return new WaitForSeconds(attackDuration);
 
         // Resume normal movement
@@ -126,6 +139,9 @@ public class BossChargeAttack : MonoBehaviour
 
     public void CancelCharge()
     {
+        if (meleeAttack != null)
+            meleeAttack.CancelChargeSlash();
+
         if (chargeCoroutine != null)
         {
             StopCoroutine(chargeCoroutine);
