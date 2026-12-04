@@ -73,7 +73,7 @@ MonoBehaviour:
   attackSpacing: 2.5
   initialProjectileDelay: 2
   projectileCooldown: 5
-  projectileVolleyCount: 3
+  projectileVolleyCount: 5
   projectileDamage: 20
   projectileSpeed: 12
   projectileRange: 30
@@ -81,14 +81,14 @@ MonoBehaviour:
   initialBeamDelay: 6
   beamCooldown: 12
   beamChargeDuration: 0.8
-  beamDuration: 2.5
+  beamDuration: 4
   beamDamagePerSecond: 20
   beamDamageTick: 0.25
   beamRange: 32
   beamTurnSpeed: 25
   beamWidth: 0.24
-  initialSummonDelay: 11
-  summonCooldown: 18
+  initialSummonDelay: 10
+  summonCooldown: 12
   summonCount: 1
   maxSummonedAtOnce: 4
   summonRadius: 4
