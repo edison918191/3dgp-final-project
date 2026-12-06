@@ -52,14 +52,14 @@ public class DestroyerController : MonoBehaviour
 
     private void Start()
     {
-        if (player == null)
-        {
-            GameObject playerObject =
-                GameObject.FindGameObjectWithTag("Player");
+        //if (player == null)
+        //{
+        //    GameObject playerObject =
+        //        GameObject.FindGameObjectWithTag("Player");
 
-            if (playerObject != null)
-                player = playerObject.transform;
-        }
+        //    if (playerObject != null)
+        //        player = playerObject.transform;
+        //}
     }
 
     private void Update()
