@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class BossMeleeAttack : MonoBehaviour
@@ -6,11 +7,52 @@ public class BossMeleeAttack : MonoBehaviour
     [SerializeField] private Transform attackPoint;
     [SerializeField] private float attackRadius = 1.5f;
     [SerializeField] private float attackDamage = 20f;
+    [SerializeField] private float chargeDamage = 40f;
     [SerializeField] private LayerMask playerLayer;
+
+    [Header("Phase 2")]
+    [SerializeField] private BossController bossController;
+    [SerializeField] private float phase2DamageMultiplier = 1.5f;
+
+    private bool pendingChargeSlash;
+
+    public void PrepareChargeSlash()
+    {
+        pendingChargeSlash = true;
+    }
+
+    public void CancelChargeSlash()
+    {
+        pendingChargeSlash = false;
+    }
+
+    private void Awake()
+    {
+        if (bossController == null)
+        {
+            bossController =
+                GetComponentInParent<BossController>();
+        }
+    }
 
     // Called by Animation Event
     public void DealDamage()
     {
+        if (bossController != null &&
+            bossController.CurrentState ==
+            BossController.BossState.SwordWaveAttack)
+        {
+            return;
+        }
+
+        if (bossController != null &&
+            (bossController.IsInvincible ||
+             bossController.CurrentState ==
+             BossController.BossState.Dead))
+        {
+            return;
+        }
+
         Debug.Log("Boss Sword Slash: DealDamage called!");
 
         if (attackPoint == null)
@@ -38,12 +80,39 @@ public class BossMeleeAttack : MonoBehaviour
             {
                 Debug.Log("Found IDamageable! Applying damage.");
 
-                target.TakeDamage(attackDamage, gameObject);
+                Debug.Log(
+                    $"Attack State: {bossController?.CurrentState}, " +
+                    $"Normal Damage: {attackDamage}, " +
+                    $"Charge Damage: {chargeDamage}"
+                );
+
+                float finalDamage = pendingChargeSlash
+                    ? chargeDamage
+                    : attackDamage;
+
+                if (bossController != null &&
+                    bossController.IsPhase2)
+                {
+                    finalDamage *= phase2DamageMultiplier;
+                }
+
+                Debug.Log(
+                    $"Pending Charge: {pendingChargeSlash}, " +
+                    $"Final Damage: {finalDamage}"
+                );
+
+                // Consume charge damage flag
+                pendingChargeSlash = false;
+
+                target.TakeDamage(finalDamage, gameObject);
+
                 break;
             }
             else
             {
-                Debug.LogWarning("IDamageable not found on " + hit.name);
+                Debug.LogWarning(
+                    "IDamageable not found on " + hit.name
+                );
             }
         }
     }
@@ -54,6 +123,7 @@ public class BossMeleeAttack : MonoBehaviour
             return;
 
         Gizmos.color = Color.red;
+
         Gizmos.DrawWireSphere(
             attackPoint.position,
             attackRadius

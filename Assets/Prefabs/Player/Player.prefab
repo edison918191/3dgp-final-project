@@ -472,6 +472,7 @@ MonoBehaviour:
   moveSpeed: 4
   sprintSpeed: 10
   rotationSpeed: 12
+  speedMultiplier: 1
   jumpHeight: 1.5
   gravity: -30
   dodgeSpeed: 12
@@ -495,6 +496,8 @@ MonoBehaviour:
   currentHealth: 0
   autoHealThreshold: 30
   medkitHealAmount: 50
+  medkitHealingEffect: {fileID: 8667296654619597430, guid: 54a5a8ef27cb1492b86e1de90658400d, type: 3}
+  healingEffectOffset: {x: 0, y: 0, z: 0}
   audioSource: {fileID: 1296341192451048466}
   hurtSound: {fileID: 8300000, guid: 71871e2f654b74111aafd078cda686dd, type: 3}
   deathSound: {fileID: 8300000, guid: 95431807bfc934e98a2a4af2e8a4c0aa, type: 3}
@@ -5847,7 +5850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1eac3845c6dc2443da7722a81f73ed7c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1eac3845c6dc2443da7722a81f73ed7c, type: 3}
       propertyPath: m_LocalPosition.z
