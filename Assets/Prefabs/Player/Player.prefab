@@ -470,6 +470,7 @@ MonoBehaviour:
   moveSpeed: 4
   sprintSpeed: 10
   rotationSpeed: 12
+  speedMultiplier: 1
   jumpHeight: 1.5
   gravity: -30
   dodgeSpeed: 12
@@ -5808,7 +5809,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1eac3845c6dc2443da7722a81f73ed7c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1eac3845c6dc2443da7722a81f73ed7c, type: 3}
       propertyPath: m_LocalPosition.z
