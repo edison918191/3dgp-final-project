@@ -2399,6 +2399,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OmegaCore
       objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000001, guid: 7ed31e4f9be14b7489ba50d336a87f01, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4000000000000000002, guid: 7ed31e4f9be14b7489ba50d336a87f01, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.67
@@ -2439,6 +2443,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000004, guid: 7ed31e4f9be14b7489ba50d336a87f01, type: 3}
+      propertyPath: maxHealth
+      value: 1200
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2458,7 +2466,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2465470723031848849, guid: 71b885a5f0a546649ed39f75dfbb9d22, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6181134129695557890, guid: 71b885a5f0a546649ed39f75dfbb9d22, type: 3}
       propertyPath: m_LocalPosition.x
