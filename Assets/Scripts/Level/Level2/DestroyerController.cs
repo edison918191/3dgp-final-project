@@ -15,11 +15,13 @@ public class DestroyerController : MonoBehaviour
     [Header("Target")]
     [SerializeField] private Transform player;
     [SerializeField] private float detectionRange = 60f;
+    [SerializeField] private GameObject deathVFX;
 
     [Header("Attack Settings")]
     [SerializeField] private float attackCooldown = 3f;
     [SerializeField] private float rotationSpeed = 3f;
     [SerializeField] private Transform aimPivot;
+    [SerializeField] private AudioSource shootingSound;
 
     [Header("Machine Gun")]
     [SerializeField] private GameObject projectilePrefab;
@@ -52,14 +54,14 @@ public class DestroyerController : MonoBehaviour
 
     private void Start()
     {
-        //if (player == null)
-        //{
-        //    GameObject playerObject =
-        //        GameObject.FindGameObjectWithTag("Player");
+        if (player == null)
+        {
+            GameObject playerObject =
+                GameObject.FindGameObjectWithTag("Player");
 
-        //    if (playerObject != null)
-        //        player = playerObject.transform;
-        //}
+            if (playerObject != null)
+                player = playerObject.transform;
+        }
     }
 
     private void Update()
@@ -67,7 +69,7 @@ public class DestroyerController : MonoBehaviour
         if (player == null)
             return;
 
-        DetectPlayer();
+        //DetectPlayer();
 
         if (!hasTarget)
             return;
@@ -83,14 +85,24 @@ public class DestroyerController : MonoBehaviour
         }
     }
 
-    private void DetectPlayer()
-    {
-        float distance = Vector3.Distance(
-            transform.position,
-            player.position
-        );
+    //private void DetectPlayer()
+    //{
+    //    float distance = Vector3.Distance(
+    //        transform.position,
+    //        player.position
+    //    );
 
-        hasTarget = distance <= detectionRange;
+    //    hasTarget = distance <= detectionRange;
+    //}
+
+    public void ActivateBoss()
+    {
+        hasTarget = true;
+    }
+
+    public void DeactivateBoss()
+    {
+        hasTarget = false;
     }
 
     private void AimAtPlayer()
@@ -178,6 +190,8 @@ public class DestroyerController : MonoBehaviour
                 );
             }
 
+            if (shootingSound) shootingSound.Play();
+
             yield return new WaitForSeconds(machineGunInterval);
         }
     }
@@ -218,6 +232,8 @@ public class DestroyerController : MonoBehaviour
                     missileDamage
                 );
             }
+
+            if (shootingSound) shootingSound.Play();
 
             yield return new WaitForSeconds(missileLaunchInterval);
         }
@@ -270,11 +286,12 @@ public class DestroyerController : MonoBehaviour
         {
             if (bombardmentEffect != null)
             {
-                Instantiate(
+                var vfx = Instantiate(
                     bombardmentEffect,
                     position,
                     Quaternion.identity
                 );
+                Destroy(vfx, 5f);
             }
 
             DealBombardmentDamage(position);
@@ -361,5 +378,13 @@ public class DestroyerController : MonoBehaviour
                 bombardmentSpread
             );
         }
+    }
+
+    public void Die()
+    {
+        player = null;
+
+        var vfx = Instantiate(deathVFX, transform.position, transform.rotation);
+        Destroy(vfx, 4f);
     }
 }

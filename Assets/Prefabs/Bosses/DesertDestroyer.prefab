@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 2605471129538869530}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0.5, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,6 +44,8 @@ GameObject:
   - component: {fileID: 7022767130391732039}
   - component: {fileID: 3517989450831468623}
   - component: {fileID: 8814100432933593679}
+  - component: {fileID: 3482448670865047006}
+  - component: {fileID: 3737266134157546630}
   m_Layer: 0
   m_Name: DesertDestroyer
   m_TagString: Untagged
@@ -61,7 +63,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -11.52, y: 0.5, z: -5.41}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7627540826271071574}
@@ -163,6 +165,7 @@ MonoBehaviour:
   attackCooldown: 3
   rotationSpeed: 3
   aimPivot: {fileID: 0}
+  shootingSound: {fileID: 3737266134157546630}
   projectilePrefab: {fileID: 2548180609938756024, guid: 635be8cbdd80448cda83cb8edaedcc06, type: 3}
   machineGunFirePoints:
   - {fileID: 7627540826271071574}
@@ -176,7 +179,7 @@ MonoBehaviour:
   missileLaunchInterval: 0.5
   missileDamage: 30
   warningPrefab: {fileID: 4226640665978509227, guid: 1e47793f060bf8c4abf041d73b97917b, type: 3}
-  bombardmentEffect: {fileID: 0}
+  bombardmentEffect: {fileID: 2311078642119918462, guid: 9ee29c714552c2d48aa9e7bb7a98e443, type: 3}
   bombardmentCount: 5
   bombardmentSpread: 10
   bombardmentRadius: 4
@@ -185,6 +188,123 @@ MonoBehaviour:
   bombardmentHitMask:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &3482448670865047006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3410748263863431648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ece2b1e02555ede42a94f3fff36a64f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyerHealth
+  maxHealth: 5000
+  destroyerController: {fileID: 8814100432933593679}
+  bossHealthUI: {fileID: 0}
+  backgroundMusic: {fileID: 0}
+  deathSound: {fileID: 0}
+  deathSoundVolume: 1
+  bossName: Desert Destroyer
+  deathUIHideDelay: 3
+--- !u!82 &3737266134157546630
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3410748263863431648}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 95cb4a20285cc74429d20b7d738c2b33, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.2
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8364056343202333852
 GameObject:
   m_ObjectHideFlags: 0
@@ -210,7 +330,7 @@ Transform:
   m_GameObject: {fileID: 8364056343202333852}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

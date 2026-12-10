@@ -14,6 +14,7 @@ public class DesertSniperAI : MonoBehaviour
     [SerializeField] private float attackDamage = 10f;
     [SerializeField] private Transform firePoint;
     [SerializeField] private EnemyProjectile projectilePrefab;
+    [SerializeField] private AudioSource shootingSound;
 
     [Header("Aiming")]
     [SerializeField] private Transform aimPivot;
@@ -111,6 +112,8 @@ public class DesertSniperAI : MonoBehaviour
             direction,
             attackDamage
         );
+
+        if (shootingSound) shootingSound.Play();
 
         nextAttackTime = Time.time + attackCooldown;
     }

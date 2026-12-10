@@ -15,6 +15,7 @@ public class DesertEliteAI : MonoBehaviour
     [SerializeField] private float missileLaunchInterval = 0.5f;
     [SerializeField] private float attackDamage = 20f;
     [SerializeField] private float attackCooldown = 5f;
+    [SerializeField] private AudioSource shootingSound;
 
     [Header("Aiming")]
     [SerializeField] private Transform aimPivot;
@@ -125,6 +126,8 @@ public class DesertEliteAI : MonoBehaviour
             player,
             attackDamage
         );
+
+        if (shootingSound) shootingSound.Play();
     }
 
     private void OnDrawGizmosSelected()
