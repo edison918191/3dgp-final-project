@@ -5,8 +5,6 @@ public class PortalManager : MonoBehaviour
 {
     [SerializeField] private float teleportCooldown;
 
-    public static PortalManager Instance { get; private set; }
-
     private List<GameObject> _portals = new();
     private float _currentCooldown;
 
@@ -18,18 +16,6 @@ public class PortalManager : MonoBehaviour
         }
     }
 
-    private void Awake()
-    {
-        if (Instance)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-    }
-
     private void Start()
     {
         for (int i = 0; i < transform.childCount; i++)
@@ -37,6 +23,7 @@ public class PortalManager : MonoBehaviour
             GameObject portalObject = transform.GetChild(i).gameObject;
             if (portalObject.TryGetComponent(out PortalObject portal))
             {
+                portal.Initialize(this);
                 _portals.Add(portalObject);
             }
         }
