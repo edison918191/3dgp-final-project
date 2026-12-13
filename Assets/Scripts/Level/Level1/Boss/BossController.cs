@@ -12,6 +12,8 @@ public class BossController : MonoBehaviour
         MeleeAttack,
         ChargeAttack,
         DaggerAttack,
+        SwordWaveAttack,
+        PhaseTransition,
         Dead
     }
 
@@ -21,6 +23,7 @@ public class BossController : MonoBehaviour
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private BossChargeAttack chargeAttack;
     [SerializeField] private BossDaggerAttack daggerAttack;
+    [SerializeField] private BossSwordWaveAttack swordWaveAttack;
 
     [Header("Detection")]
     [SerializeField] private float detectionRange = 20f;
@@ -29,14 +32,34 @@ public class BossController : MonoBehaviour
     [SerializeField] private float chargeMaxRange = 15f;
     [SerializeField] private float daggerMinRange = 4f;
     [SerializeField] private float daggerMaxRange = 18f;
+    [SerializeField] private float swordWaveMinRange = 6f;
+    [SerializeField] private float swordWaveMaxRange = 20f;
 
     [Header("Combat")]
     [SerializeField] private float meleeCooldown = 2.5f;
     [SerializeField] private float chargeCooldown = 7f;
     [SerializeField] private float daggerCooldown = 4f;
-
+    [SerializeField] private float swordWaveCooldown = 8f;
     [SerializeField] private float meleeDuration = 1.2f;
     [SerializeField] private float daggerDuration = 1.5f;
+    [SerializeField] private float swordWaveDuration = 1.5f;
+
+    [Header("Phase 2")]
+    [SerializeField] private float phase2Threshold = 0.5f;
+    [SerializeField] private float transitionDuration = 3f;
+    [SerializeField] private float phase2MoveMultiplier = 1.3f;
+    [SerializeField] private ParticleSystem phase2Aura;
+
+    [Header("Dark Aura Effects")]
+    [SerializeField] private ParticleSystem darkSmoke;
+    [SerializeField] private ParticleSystem redEnergy;
+    [SerializeField] private ParticleSystem energyBurst;
+
+    public bool IsInvincible { get; private set; }
+    public bool IsPhase2 { get; private set; }
+
+    private bool isTransitioning;
+    private float originalMoveSpeed;
 
     [Header("Global Attack Settings")]
     [SerializeField] private float globalAttackInterval = 1.5f;
@@ -49,6 +72,7 @@ public class BossController : MonoBehaviour
     private float nextMeleeTime;
     private float nextChargeTime;
     private float nextDaggerTime;
+    private float nextSwordWaveTime;
     private float nextAttackTime;
 
     private bool isAttacking;
@@ -56,12 +80,50 @@ public class BossController : MonoBehaviour
 
     private void Start()
     {
+        if (agent != null)
+            originalMoveSpeed = agent.speed;
+
+        // Stop original Phase 2 transition aura
+        if (phase2Aura != null)
+        {
+            phase2Aura.Stop(
+                true,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+        }
+
+        // Stop Dark Aura effects at the beginning
+        if (darkSmoke != null)
+        {
+            darkSmoke.Stop(
+                false,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+        }
+
+        if (redEnergy != null)
+        {
+            redEnergy.Stop(
+                false,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+        }
+
+        if (energyBurst != null)
+        {
+            energyBurst.Stop(
+                false,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+        }
+
         ChangeState(BossState.Idle);
     }
 
     private void Update()
     {
-        if (isDead || player == null || isAttacking)
+        if (isDead || player == null ||
+            isAttacking || isTransitioning)
             return;
 
         float distance = Vector3.Distance(
@@ -69,17 +131,15 @@ public class BossController : MonoBehaviour
             player.position
         );
 
-        // Player is outside detection range
         if (distance > detectionRange)
         {
             ChangeState(BossState.Idle);
             return;
         }
 
-        // Check global attack interval
         if (Time.time >= nextAttackTime)
         {
-            // 1. Melee Attack
+            // Normal melee attack
             if (distance <= meleeRange &&
                 Time.time >= nextMeleeTime)
             {
@@ -87,7 +147,18 @@ public class BossController : MonoBehaviour
                 return;
             }
 
-            // 2. Dagger Attack
+            // Phase 2 exclusive sword wave
+            if (IsPhase2 &&
+                swordWaveAttack != null &&
+                distance >= swordWaveMinRange &&
+                distance <= swordWaveMaxRange &&
+                Time.time >= nextSwordWaveTime)
+            {
+                StartCoroutine(SwordWaveRoutine());
+                return;
+            }
+
+            // Dagger attack
             if (daggerAttack != null &&
                 distance >= daggerMinRange &&
                 distance <= daggerMaxRange &&
@@ -97,7 +168,7 @@ public class BossController : MonoBehaviour
                 return;
             }
 
-            // 3. Charge Attack
+            // Charge attack
             if (chargeAttack != null &&
                 distance >= chargeMinRange &&
                 distance <= chargeMaxRange &&
@@ -108,7 +179,6 @@ public class BossController : MonoBehaviour
             }
         }
 
-        // Chase player when no attack is available
         ChangeState(BossState.Chase);
 
         if (agent != null && agent.isOnNavMesh)
@@ -125,10 +195,6 @@ public class BossController : MonoBehaviour
             }
         }
     }
-
-    // =====================================
-    // Melee Attack
-    // =====================================
 
     private IEnumerator MeleeRoutine()
     {
@@ -148,10 +214,6 @@ public class BossController : MonoBehaviour
         FinishAttack();
     }
 
-    // =====================================
-    // Dagger Attack
-    // =====================================
-
     private IEnumerator DaggerRoutine()
     {
         isAttacking = true;
@@ -170,10 +232,6 @@ public class BossController : MonoBehaviour
         FinishAttack();
     }
 
-    // =====================================
-    // Charge Attack
-    // =====================================
-
     private IEnumerator ChargeRoutine()
     {
         isAttacking = true;
@@ -186,7 +244,6 @@ public class BossController : MonoBehaviour
 
         chargeAttack.StartCharge();
 
-        // Wait until charge and sword slash finish
         yield return new WaitUntil(
             () => !chargeAttack.IsCharging
         );
@@ -194,22 +251,33 @@ public class BossController : MonoBehaviour
         FinishAttack();
     }
 
-    // =====================================
-    // Global Attack Control
-    // =====================================
+    private IEnumerator SwordWaveRoutine()
+    {
+        isAttacking = true;
+        ChangeState(BossState.SwordWaveAttack);
+
+        nextSwordWaveTime = Time.time + swordWaveCooldown;
+
+        StopAgent();
+        FacePlayer();
+
+        if (animator != null)
+            animator.SetFloat("Speed", 0f);
+
+        swordWaveAttack.StartSwordWave();
+
+        yield return new WaitForSeconds(swordWaveDuration);
+
+        FinishAttack();
+    }
 
     private void FinishAttack()
     {
-        // Every attack must wait before the next one
         nextAttackTime =
             Time.time + globalAttackInterval;
 
         isAttacking = false;
     }
-
-    // =====================================
-    // FSM
-    // =====================================
 
     private void ChangeState(BossState newState)
     {
@@ -226,10 +294,6 @@ public class BossController : MonoBehaviour
                 animator.SetFloat("Speed", 0f);
         }
     }
-
-    // =====================================
-    // Movement
-    // =====================================
 
     private void StopAgent()
     {
@@ -263,9 +327,89 @@ public class BossController : MonoBehaviour
         }
     }
 
-    // =====================================
-    // Death
-    // =====================================
+    public void CheckPhaseTransition(
+        float currentHP,
+        float maxHP)
+    {
+        if (isDead || isTransitioning ||
+            IsPhase2 || maxHP <= 0f)
+            return;
+
+        if (currentHP / maxHP <= phase2Threshold)
+        {
+            StopAllCoroutines();
+            StartCoroutine(PhaseTransitionRoutine());
+        }
+    }
+
+    private IEnumerator PhaseTransitionRoutine()
+    {
+        isTransitioning = true;
+        IsInvincible = true;
+
+        if (chargeAttack != null)
+            chargeAttack.CancelCharge();
+
+        if (swordWaveAttack != null)
+            swordWaveAttack.CancelSwordWave();
+
+        isAttacking = false;
+
+        ChangeState(BossState.PhaseTransition);
+        StopAgent();
+
+        if (animator != null)
+        {
+            animator.SetBool("IsCharging", false);
+            animator.SetFloat("Speed", 0f);
+        }
+
+        // Original Phase 2 transition aura
+        if (phase2Aura != null)
+            phase2Aura.Play();
+
+        // Start continuous Dark Aura
+        if (darkSmoke != null)
+            darkSmoke.Play(false);
+
+        if (redEnergy != null)
+            redEnergy.Play(false);
+
+        // Play one-time Energy Burst
+        if (energyBurst != null)
+            energyBurst.Play(false);
+
+        Debug.Log("Boss Phase Transition Started!");
+
+        yield return new WaitForSeconds(transitionDuration);
+
+        // Stop original transition aura
+        if (phase2Aura != null)
+        {
+            phase2Aura.Stop(
+                true,
+                ParticleSystemStopBehavior.StopEmitting
+            );
+        }
+
+        // Dark Smoke and Red Energy continue playing
+        IsPhase2 = true;
+        IsInvincible = false;
+        isTransitioning = false;
+
+        if (agent != null)
+        {
+            agent.speed =
+                originalMoveSpeed * phase2MoveMultiplier;
+        }
+
+        nextAttackTime =
+            Time.time + globalAttackInterval;
+
+        ChangeState(BossState.Idle);
+
+        Debug.Log("Boss Entered Phase 2!");
+    }
 
     public void Die()
     {
@@ -278,8 +422,36 @@ public class BossController : MonoBehaviour
         if (chargeAttack != null)
             chargeAttack.CancelCharge();
 
+        if (swordWaveAttack != null)
+            swordWaveAttack.CancelSwordWave();
+
         StopAllCoroutines();
         StopAgent();
+
+        // Stop Dark Aura effects when Boss dies
+        if (darkSmoke != null)
+        {
+            darkSmoke.Stop(
+                false,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+        }
+
+        if (redEnergy != null)
+        {
+            redEnergy.Stop(
+                false,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+        }
+
+        if (energyBurst != null)
+        {
+            energyBurst.Stop(
+                false,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+        }
 
         CurrentState = BossState.Dead;
 

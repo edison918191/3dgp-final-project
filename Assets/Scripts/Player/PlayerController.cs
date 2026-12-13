@@ -19,6 +19,14 @@ public class PlayerController : MonoBehaviour
     public float sprintSpeed = 8f;
     public float rotationSpeed = 12f;
 
+    [Header("Slow Zone")]
+    [SerializeField] private float speedMultiplier = 1f;
+
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        speedMultiplier = Mathf.Max(0f, multiplier);
+    }
+
     [Header("Jump & Gravity")]
     public float jumpHeight = 1.5f;
     public float gravity = -9.81f;
@@ -235,12 +243,12 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        // 一般移動 / Sprint
-        float currentSpeed = isSprinting
+        // 一般移動 / Sprint，套用減速倍率
+        float currentSpeed = (isSprinting
             ? sprintSpeed
-            : moveSpeed;
+            : moveSpeed) * speedMultiplier;
 
-        // Dodge 優先使用閃避速度
+        // Dodge 保持原本速度
         if (isDodging)
         {
             currentSpeed = dodgeSpeed;

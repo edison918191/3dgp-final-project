@@ -371,6 +371,8 @@ GameObject:
   - component: {fileID: 8293784305260084765}
   - component: {fileID: -4551393997023692112}
   - component: {fileID: 1296341192451048466}
+  - component: {fileID: 8963277072276060013}
+  - component: {fileID: 5146979201916521720}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -470,6 +472,7 @@ MonoBehaviour:
   moveSpeed: 4
   sprintSpeed: 10
   rotationSpeed: 12
+  speedMultiplier: 1
   jumpHeight: 1.5
   gravity: -30
   dodgeSpeed: 12
@@ -493,6 +496,8 @@ MonoBehaviour:
   currentHealth: 0
   autoHealThreshold: 30
   medkitHealAmount: 50
+  medkitHealingEffect: {fileID: 8667296654619597430, guid: 54a5a8ef27cb1492b86e1de90658400d, type: 3}
+  healingEffectOffset: {x: 0, y: 0, z: 0}
   audioSource: {fileID: 1296341192451048466}
   hurtSound: {fileID: 8300000, guid: 71871e2f654b74111aafd078cda686dd, type: 3}
   deathSound: {fileID: 8300000, guid: 95431807bfc934e98a2a4af2e8a4c0aa, type: 3}
@@ -749,6 +754,45 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &8963277072276060013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6149731499094968302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff656be91878d754fad6f2a20ca464ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTeleport
+--- !u!54 &5146979201916521720
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6149731499094968302}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &6756642743209841705
 GameObject:
   m_ObjectHideFlags: 0
@@ -5806,7 +5850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1eac3845c6dc2443da7722a81f73ed7c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1eac3845c6dc2443da7722a81f73ed7c, type: 3}
       propertyPath: m_LocalPosition.z

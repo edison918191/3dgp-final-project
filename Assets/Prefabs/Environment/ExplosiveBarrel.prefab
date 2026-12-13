@@ -133,5 +133,5 @@ MonoBehaviour:
   damageLayers:
     serializedVersion: 2
     m_Bits: 193
-  explosionEffect: {fileID: 0}
+  explosionEffect: {fileID: 826483478924606404, guid: b431bd6112db347dabf4d701bd10acee, type: 3}
   explosionSound: {fileID: 8300000, guid: cc470aae1d4ef47b9b3869f6372b7de2, type: 3}

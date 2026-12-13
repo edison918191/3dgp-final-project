@@ -53,6 +53,10 @@ public class BossHealth : MonoBehaviour, IDamageable
         if (IsDead || damage <= 0f)
             return;
 
+        // Boss is invincible during phase transition
+        if (bossController != null && bossController.IsInvincible)
+            return;
+
         CurrentHealth = Mathf.Max(
             CurrentHealth - damage,
             0f
@@ -68,6 +72,13 @@ public class BossHealth : MonoBehaviour, IDamageable
         if (CurrentHealth <= 0f)
         {
             Die();
+            return;
+        }
+
+        // Check whether Phase 2 should start
+        if (bossController != null)
+        {
+            bossController.CheckPhaseTransition(CurrentHealth, maxHealth);
         }
     }
 

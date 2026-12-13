@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System;
 
@@ -14,6 +15,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private float medkitHealAmount = 50f;
 
     private PlayerMedkitInventory medkitInventory;
+
+    [Header("Medkit Healing Effect")]
+    [SerializeField] private ParticleSystem medkitHealingEffect;
+    [SerializeField] private Vector3 healingEffectOffset = Vector3.zero;
 
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
@@ -91,6 +96,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (!medkitInventory.TryUseMedkit())
             return;
 
+        float healthBeforeHealing = currentHealth;
+
         currentHealth = Mathf.Min(
             currentHealth + medkitHealAmount,
             maxHealth
@@ -100,6 +107,36 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             $"Auto Medkit activated! " +
             $"Health: {currentHealth}/{maxHealth}"
         );
+
+        // 成功恢復 HP 後，播放治療粒子
+        if (currentHealth > healthBeforeHealing)
+        {
+            PlayMedkitHealingEffect();
+        }
+    }
+
+    private void PlayMedkitHealingEffect()
+    {
+        if (medkitHealingEffect == null)
+            return;
+
+        // 在玩家身上建立特效，讓粒子跟隨玩家移動
+        ParticleSystem effect = Instantiate(
+            medkitHealingEffect,
+            transform
+        );
+
+        effect.transform.localPosition = healingEffectOffset;
+        effect.transform.localRotation = Quaternion.identity;
+
+        // 只播放一次，不連續循環
+        effect.Play();
+
+        // 等待粒子播放完畢後自動刪除
+        float lifetime = effect.main.duration +
+                         effect.main.startLifetime.constantMax;
+
+        Destroy(effect.gameObject, lifetime + 0.5f);
     }
 
     public void Heal(float amount)
@@ -140,7 +177,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
-    
     private void Die()
     {
         if (isDead)
@@ -158,7 +194,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         OnDied?.Invoke();
     }
-
 
     public void TakeDamage(float damage, GameObject attacker)
     {

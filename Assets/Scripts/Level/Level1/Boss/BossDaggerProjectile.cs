@@ -5,15 +5,16 @@ public class BossDaggerProjectile : MonoBehaviour
 {
     [Header("Projectile Settings")]
     [SerializeField] private float speed = 18f;
-    [SerializeField] private float damage = 15f;
+    [SerializeField] private float damage = 10f;
     [SerializeField] private float lifetime = 5f;
 
     private GameObject owner;
     private bool hasHit;
 
-    public void Initialize(GameObject attacker)
+    public void Initialize(GameObject attacker, float damageMultiplier = 1f)
     {
         owner = attacker;
+        damage *= damageMultiplier;
     }
 
     private void Start()

@@ -321,5 +321,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossDaggerProjectile
   speed: 25
-  damage: 15
+  damage: 10
   lifetime: 5
