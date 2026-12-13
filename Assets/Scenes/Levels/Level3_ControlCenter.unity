@@ -5270,6 +5270,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3877631642527802537, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 6149731499094968302, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_Name
       value: Player
@@ -8322,7 +8326,7 @@ MonoBehaviour:
   - {fileID: 2465470723031848849, guid: bb0998838e394adbaea2981bdb15f424, type: 3}
   spawnPoints:
   - {fileID: 300683099}
-  maxAliveEnemies: 2
+  maxAliveEnemies: 1
   spawnInterval: 8
   respawnCooldown: 15
   spawnOnStart: 1
@@ -18274,7 +18278,7 @@ MonoBehaviour:
   - {fileID: 2465470723031848849, guid: bb0998838e394adbaea2981bdb15f424, type: 3}
   spawnPoints:
   - {fileID: 1589886893}
-  maxAliveEnemies: 2
+  maxAliveEnemies: 1
   spawnInterval: 10
   respawnCooldown: 20
   spawnOnStart: 0
