@@ -1,0 +1,8 @@
+Model Information:
+* title:	PSX - Vending Machine
+* source:	https://sketchfab.com/3d-models/psx-vending-machine-aff31f282155471d8222287596c7ac59
+* author:	Kasugay𓅂 (https://sketchfab.com/Kasugay)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works
