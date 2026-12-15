@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,10 +6,9 @@ public class PortalManager : MonoBehaviour
 {
     [SerializeField] private float teleportCooldown;
 
-    public static PortalManager Instance { get; private set; }
-
     private List<GameObject> _portals = new();
     private float _currentCooldown;
+    private int lastIndex = 0;
 
     private void Update()
     {
@@ -18,18 +18,6 @@ public class PortalManager : MonoBehaviour
         }
     }
 
-    private void Awake()
-    {
-        if (Instance)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-    }
-
     private void Start()
     {
         for (int i = 0; i < transform.childCount; i++)
@@ -37,6 +25,7 @@ public class PortalManager : MonoBehaviour
             GameObject portalObject = transform.GetChild(i).gameObject;
             if (portalObject.TryGetComponent(out PortalObject portal))
             {
+                portal.Initialize(this);
                 _portals.Add(portalObject);
             }
         }
@@ -64,20 +53,16 @@ public class PortalManager : MonoBehaviour
 
         int sourceIdx = _portals.IndexOf(portalSource);
 
-        while (true)
+        int nextIdx = sourceIdx + 1;
+        if (nextIdx >= _portals.Count) nextIdx = 0;
+
+        _currentCooldown = teleportCooldown;
+        Vector3 portalPos = _portals[nextIdx].transform.position;
+        lastIndex = sourceIdx;
+
+        if (player.TryGetComponent(out PlayerTeleport teleport))
         {
-            int index = Random.Range(0, _portals.Count);
-            if (index == sourceIdx) continue;
-
-            _currentCooldown = teleportCooldown;
-            Vector3 portalPos = _portals[index].transform.position;
-
-            if (player.TryGetComponent(out PlayerTeleport teleport))
-            {
-                teleport.DoTeleport(portalPos);
-            }
-
-            return;
+            teleport.DoTeleport(portalPos);
         }
     }
 }

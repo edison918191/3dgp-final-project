@@ -1,0 +1,11 @@
+Model Information:
+* title:	Missile Launcher
+* source:	https://sketchfab.com/3d-models/missile-launcher-c7c94b9b2ff7409f9a418e84e636ac3b
+* author:	xephoney (https://sketchfab.com/xephoney)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Missile Launcher" (https://sketchfab.com/3d-models/missile-launcher-c7c94b9b2ff7409f9a418e84e636ac3b) by xephoney (https://sketchfab.com/xephoney) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

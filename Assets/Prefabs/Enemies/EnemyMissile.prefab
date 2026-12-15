@@ -158,8 +158,8 @@ MonoBehaviour:
   launchHeight: 15
   damage: 30
   lifetime: 10
-  diveAngle: 60
+  arcHeight: 8
   collisionRadius: 0.2
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 65

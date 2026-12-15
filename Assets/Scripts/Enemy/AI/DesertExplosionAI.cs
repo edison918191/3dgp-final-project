@@ -15,6 +15,7 @@ public class DesertExplosionAI : MonoBehaviour
     [SerializeField] private float detonationDistance = 2f;
     [SerializeField] private GameObject explosionEffect;
     [SerializeField] private LayerMask damageLayers;
+    [SerializeField] private AudioClip explosionSFX;
 
     private EnemyHealth enemyHealth;
     private EnemyMovement enemyMovement;
@@ -104,6 +105,11 @@ public class DesertExplosionAI : MonoBehaviour
                 transform.position,
                 Quaternion.identity
             );
+        }
+
+        if (explosionSFX)
+        {
+            AudioSource.PlayClipAtPoint(explosionSFX, transform.position);
         }
 
         DealExplosionDamage();
