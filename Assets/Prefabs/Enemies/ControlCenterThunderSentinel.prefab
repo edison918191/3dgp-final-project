@@ -106,7 +106,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1d0f3edbbbd94c9987d879efaa108aea, type: 2}
+  - {fileID: 2100000, guid: e378039251fcdf942b7b128f1767143d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -256,6 +256,12 @@ MonoBehaviour:
   beamMaterial: {fileID: 2100000, guid: 6a7428dd6c724067b3934ec9292bf476, type: 2}
   chargeColor: {r: 1, g: 0, b: 0.015809298, a: 1}
   beamColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  useDefaultSfxWhenEmpty: 1
+  chargeSfx: {fileID: 0}
+  beamLoopSfx: {fileID: 0}
+  deathSfx: {fileID: 0}
+  sfxVolume: 0.8
+  audioMaxDistance: 40
   currentState: 0
 --- !u!82 &6087987776794627334
 AudioSource:
@@ -270,7 +276,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0

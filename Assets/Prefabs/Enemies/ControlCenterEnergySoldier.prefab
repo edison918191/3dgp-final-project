@@ -140,6 +140,7 @@ GameObject:
   - component: {fileID: 4965489478369195162}
   - component: {fileID: 6107976918468108498}
   - component: {fileID: 6087987776794627334}
+  - component: {fileID: 7783736876967793399}
   m_Layer: 7
   m_Name: ControlCenterEnergySoldier
   m_TagString: Untagged
@@ -198,7 +199,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c2e40fa84d53ccd428f640eac126b1fb, type: 2}
+  - {fileID: 2100000, guid: a72ac39b767fd594ea353f6c18051cd0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -358,7 +359,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -442,6 +443,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &7783736876967793399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2465470723031848849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a818b5849b364ca4abb30929757d73da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnergySoldierAudio
+  useDefaultSfxWhenEmpty: 1
+  shotSfx: {fileID: 0}
+  deathSfx: {fileID: 0}
+  sfxVolume: 0.65
+  audioMaxDistance: 35
 --- !u!1 &8091462513402287641
 GameObject:
   m_ObjectHideFlags: 0
@@ -512,3 +530,8 @@ MonoBehaviour:
   activeDuration: 3
   damageMultiplier: 0.5
   shieldVisual: {fileID: 231779954461699304}
+  useDefaultSfxWhenEmpty: 1
+  shieldActivateSfx: {fileID: 0}
+  shieldHitSfx: {fileID: 0}
+  sfxVolume: 0.65
+  audioMaxDistance: 30

@@ -66,29 +66,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b02b76408a2a4afba15c7bd61e6f81c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OmegaCoreAI
-  maxHealth: 1200
+  maxHealth: 2400
   bossHealthCanvasPrefab: {fileID: 6663135659355104435, guid: 85d5b9410ff994992b944cfa7e4819c5, type: 3}
   bossName: OMEGA Core
-  detectionRange: 35
-  attackSpacing: 2.5
+  detectionRange: 40
+  attackSpacing: 2
   initialProjectileDelay: 2
   projectileCooldown: 5
   projectileVolleyCount: 5
   projectileDamage: 20
-  projectileSpeed: 12
-  projectileRange: 30
+  projectileSpeed: 15
+  projectileRange: 35
   projectileSpread: 12
   initialBeamDelay: 6
-  beamCooldown: 12
+  beamCooldown: 8
   beamChargeDuration: 0.8
   beamDuration: 4
   beamDamagePerSecond: 20
   beamDamageTick: 0.25
   beamRange: 32
   beamTurnSpeed: 25
-  beamWidth: 0.24
-  initialSummonDelay: 10
-  summonCooldown: 12
+  beamWidth: 0.28
+  initialSummonDelay: 8
+  summonCooldown: 10
   summonCount: 1
   maxSummonedAtOnce: 4
   summonRadius: 4
@@ -98,7 +98,15 @@ MonoBehaviour:
   - {fileID: 2465470723031848849, guid: bb0998838e394adbaea2981bdb15f424, type: 3}
   coreMaterial: {fileID: 2100000, guid: 4bc39f85a2854a2b91d88d4b85dfb190, type: 2}
   energyMaterial: {fileID: 2100000, guid: 92e724be5c7c497a8f39091614f37219, type: 2}
-  beamMaterial: {fileID: 2100000, guid: 6a7428dd6c724067b3934ec9292bf476, type: 2}
+  beamMaterial: {fileID: 2100000, guid: db29d116842af1d42a9af5a1f84ed952, type: 2}
   chargeColor: {r: 1, g: 0, b: 0, a: 1}
   beamColor: {r: 0, g: 1, b: 1, a: 1}
+  useDefaultSfxWhenEmpty: 1
+  projectileSfx: {fileID: 0}
+  beamChargeSfx: {fileID: 0}
+  beamLoopSfx: {fileID: 0}
+  summonSfx: {fileID: 0}
+  deathSfx: {fileID: 0}
+  sfxVolume: 0.5
+  audioMaxDistance: 60
   currentState: 0

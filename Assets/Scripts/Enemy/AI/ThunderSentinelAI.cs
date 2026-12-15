@@ -38,6 +38,14 @@ public class ThunderSentinelAI : MonoBehaviour
     [SerializeField] private Color chargeColor = new Color(1f, 0.85f, 0.2f, 1f);
     [SerializeField] private Color beamColor = new Color(0.25f, 0.85f, 1f, 1f);
 
+    [Header("Audio (Leave empty to use default procedural SFX)")]
+    [SerializeField] private bool useDefaultSfxWhenEmpty = true;
+    [SerializeField] private AudioClip chargeSfx;
+    [SerializeField] private AudioClip beamLoopSfx;
+    [SerializeField] private AudioClip deathSfx;
+    [SerializeField, Range(0f, 1f)] private float sfxVolume = 0.8f;
+    [SerializeField, Min(1f)] private float audioMaxDistance = 40f;
+
     [Header("Runtime")]
     [SerializeField] private SentinelState currentState = SentinelState.Idle;
 
@@ -49,6 +57,7 @@ public class ThunderSentinelAI : MonoBehaviour
     private PlayerHealth playerHealth;
     private LineRenderer beamRenderer;
     private Material beamMaterialInstance;
+    private AudioSource beamAudioSource;
     private Vector3 beamDirection;
     private float nextAttackTime;
     private float nextDamageTime;
@@ -63,6 +72,7 @@ public class ThunderSentinelAI : MonoBehaviour
         enemyMovement = GetComponent<EnemyMovement>();
         agent = GetComponent<NavMeshAgent>();
         CreateBeamRenderer();
+        SetupAudio();
     }
 
     private void OnEnable()
@@ -76,8 +86,7 @@ public class ThunderSentinelAI : MonoBehaviour
         if (enemyHealth != null)
             enemyHealth.OnDied -= HandleDeath;
 
-        if (beamRenderer != null)
-            beamRenderer.enabled = false;
+        HideBeam();
     }
 
     private void OnDestroy()
@@ -151,6 +160,9 @@ public class ThunderSentinelAI : MonoBehaviour
         ChangeState(SentinelState.Charging);
         ShowBeam(chargeColor, beamWidth * 0.35f);
 
+        if (chargeDuration > 0f)
+            PlayBeamAudio(ResolveClip(chargeSfx, Level3ProceduralSfx.GetThunderChargeClip), false);
+
         float chargeEndTime = Time.time + chargeDuration;
         while (Time.time < chargeEndTime && player != null && !enemyHealth.IsDead)
         {
@@ -176,6 +188,7 @@ public class ThunderSentinelAI : MonoBehaviour
 
         ChangeState(SentinelState.Firing);
         SetBeamStyle(beamColor, beamWidth);
+        PlayBeamAudio(ResolveClip(beamLoopSfx, Level3ProceduralSfx.GetThunderBeamLoopClip), true);
         float beamEndTime = Time.time + beamDuration;
         nextDamageTime = Time.time;
 
@@ -189,6 +202,46 @@ public class ThunderSentinelAI : MonoBehaviour
         HideBeam();
         isAttacking = false;
         ChangeState(SentinelState.Recovery);
+    }
+
+    private void SetupAudio()
+    {
+        beamAudioSource = gameObject.AddComponent<AudioSource>();
+        beamAudioSource.playOnAwake = false;
+        beamAudioSource.spatialBlend = 1f;
+        beamAudioSource.rolloffMode = AudioRolloffMode.Logarithmic;
+        beamAudioSource.minDistance = 4f;
+        beamAudioSource.maxDistance = audioMaxDistance;
+    }
+
+    private AudioClip ResolveClip(AudioClip customClip, Func<AudioClip> defaultFactory)
+    {
+        if (customClip != null)
+            return customClip;
+
+        return useDefaultSfxWhenEmpty ? defaultFactory() : null;
+    }
+
+    private void PlayBeamAudio(AudioClip clip, bool loop)
+    {
+        if (beamAudioSource == null)
+            return;
+
+        beamAudioSource.Stop();
+        if (clip == null || sfxVolume <= 0f)
+            return;
+
+        beamAudioSource.clip = clip;
+        beamAudioSource.loop = loop;
+        beamAudioSource.volume = sfxVolume;
+        beamAudioSource.pitch = 1f;
+        beamAudioSource.Play();
+    }
+
+    private void StopBeamAudio()
+    {
+        if (beamAudioSource != null && beamAudioSource.isPlaying)
+            beamAudioSource.Stop();
     }
 
     private void CreateBeamRenderer()
@@ -228,8 +281,6 @@ public class ThunderSentinelAI : MonoBehaviour
         if (beamRenderer == null)
             return;
 
-        // Use the material tint as well as vertex colors because URP Lit
-        // materials can render LineRenderer vertex colors as white/gray.
         beamRenderer.startColor = Color.white;
         beamRenderer.endColor = Color.white;
         if (beamMaterialInstance != null)
@@ -364,6 +415,8 @@ public class ThunderSentinelAI : MonoBehaviour
     {
         if (beamRenderer != null)
             beamRenderer.enabled = false;
+
+        StopBeamAudio();
     }
 
     private void HandleDeath(GameObject attacker)
@@ -373,6 +426,9 @@ public class ThunderSentinelAI : MonoBehaviour
         isAttacking = false;
         enemyMovement.Stop();
         ChangeState(SentinelState.Dead);
+
+        AudioClip clip = ResolveClip(deathSfx, Level3ProceduralSfx.GetThunderDeathClip);
+        Level3ProceduralSfx.PlayOneShot3D(clip, transform.position, sfxVolume, 1f, 4f, audioMaxDistance);
     }
 
     private void ChangeState(SentinelState newState)

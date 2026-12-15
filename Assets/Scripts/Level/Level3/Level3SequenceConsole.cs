@@ -40,10 +40,17 @@ public sealed class Level3SequenceConsole : MonoBehaviour, IInteractable
         Color color = state == VisualState.Active
             ? new Color(1f, 0.7f, 0.12f)
             : state == VisualState.Solved
-                ? new Color(0.15f, 1f, 0.25f)
+                ? new Color(0.01f, 0.55f, 0.08f)
                 : state == VisualState.Wrong
                     ? new Color(1f, 0.12f, 0.12f)
                     : new Color(0.15f, 0.55f, 0.9f);
+
+        float emissionIntensity = state == VisualState.Solved
+            ? 0.65f
+            : state == VisualState.Ready
+                ? 0.9f
+                : 1.1f;
+        Color emissionColor = color * emissionIntensity;
 
         MaterialPropertyBlock block = new MaterialPropertyBlock();
         foreach (Renderer item in displayRenderers)
@@ -51,6 +58,7 @@ public sealed class Level3SequenceConsole : MonoBehaviour, IInteractable
             item.GetPropertyBlock(block);
             block.SetColor("_BaseColor", color);
             block.SetColor("_Color", color);
+            block.SetColor("_EmissionColor", emissionColor);
             item.SetPropertyBlock(block);
         }
     }

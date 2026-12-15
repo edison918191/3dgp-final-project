@@ -12,6 +12,7 @@ public sealed class BossGateOmegaSpawner : MonoBehaviour
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private Vector3 fallbackSpawnPosition = new Vector3(0f, 2.7f, 45f);
     [SerializeField] private Vector3 fallbackSpawnEulerAngles = Vector3.zero;
+    [SerializeField] private SciFiLightingController lightingController;
 
     private bool hasSpawned;
 
@@ -19,6 +20,9 @@ public sealed class BossGateOmegaSpawner : MonoBehaviour
     {
         if (bossGate == null)
             bossGate = GetComponent<BossGate>();
+
+        if (lightingController == null)
+            lightingController = FindAnyObjectByType<SciFiLightingController>();
     }
 
     private void Update()
@@ -40,5 +44,11 @@ public sealed class BossGateOmegaSpawner : MonoBehaviour
 
         hasSpawned = true;
         Instantiate(bossPrefab, position, rotation);
+
+        if (lightingController == null)
+            lightingController = FindAnyObjectByType<SciFiLightingController>();
+
+        if (lightingController != null)
+            lightingController.SetAlertMode(true);
     }
 }
