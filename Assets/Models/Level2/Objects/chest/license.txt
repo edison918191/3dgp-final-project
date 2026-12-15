@@ -1,0 +1,11 @@
+Model Information:
+* title:	Chest
+* source:	https://sketchfab.com/3d-models/chest-35be28efe99a43c5b76cd8fed3f5c89a
+* author:	UHO Development (https://sketchfab.com/MaxWormsHd)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Chest" (https://sketchfab.com/3d-models/chest-35be28efe99a43c5b76cd8fed3f5c89a) by UHO Development (https://sketchfab.com/MaxWormsHd) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
