@@ -228,6 +228,13 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 1
+  useDefaultSfxWhenEmpty: 1
+  teleportSfx: {fileID: 0}
+  attackSfx: {fileID: 0}
+  recoverySfx: {fileID: 0}
+  deathSfx: {fileID: 0}
+  sfxVolume: 0.8
+  audioMaxDistance: 35
   currentState: 0
 --- !u!82 &8537768443963996204
 AudioSource:
@@ -242,7 +249,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0

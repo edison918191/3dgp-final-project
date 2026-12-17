@@ -37,6 +37,15 @@ public class TeleportRobotAI : MonoBehaviour
     [SerializeField, Min(0f)] private float stationaryAfterDash = 1.2f;
     [SerializeField] private LayerMask obstacleMask = 1;
 
+    [Header("Audio (Leave empty to use default procedural SFX)")]
+    [SerializeField] private bool useDefaultSfxWhenEmpty = true;
+    [SerializeField] private AudioClip teleportSfx;
+    [SerializeField] private AudioClip attackSfx;
+    [SerializeField] private AudioClip recoverySfx;
+    [SerializeField] private AudioClip deathSfx;
+    [SerializeField, Range(0f, 1f)] private float sfxVolume = 0.8f;
+    [SerializeField, Min(1f)] private float audioMaxDistance = 35f;
+
     [Header("Runtime")]
     [SerializeField] private RobotState currentState = RobotState.Idle;
 
@@ -46,6 +55,7 @@ public class TeleportRobotAI : MonoBehaviour
     private NavMeshAgent agent;
     private Transform player;
     private Renderer[] bodyRenderers;
+    private AudioSource sfxSource;
     private bool isActing;
     private float nextAttackTime;
     private float nextTeleportTime;
@@ -62,6 +72,7 @@ public class TeleportRobotAI : MonoBehaviour
         bodyRenderers = GetComponentsInChildren<Renderer>(true);
 
         landingDistance = Mathf.Max(0.1f, landingDistance);
+        SetupAudio();
     }
 
     private void OnEnable()
@@ -175,6 +186,9 @@ public class TeleportRobotAI : MonoBehaviour
                 yield break;
             }
 
+            // 在瞬移落點播放，讓玩家在 0.5 秒預警期透過 3D 音效分辨敵人方位
+            PlaySfx(ResolveClip(teleportSfx, Level3ProceduralSfx.GetTeleportWarpClip), 1f, 0.95f, 1.05f);
+
             nextTeleportTime = Time.time + teleportCooldown;
             FacePlayer();
             ChangeState(RobotState.Recovery);
@@ -187,11 +201,15 @@ public class TeleportRobotAI : MonoBehaviour
             }
 
             yield return DashAttack();
+
+            if (!enemyHealth.IsDead)
+                PlaySfx(ResolveClip(recoverySfx, Level3ProceduralSfx.GetTeleportRecoveryClip), 0.7f, 0.95f, 1.05f);
         }
         else
         {
             FacePlayer();
             ChangeState(RobotState.Attack);
+            PlaySfx(ResolveClip(attackSfx, Level3ProceduralSfx.GetTeleportAttackClip), 0.9f, 0.92f, 1.08f);
 
             if (player != null &&
                 Vector3.Distance(transform.position, player.position) <= attackRange &&
@@ -227,6 +245,7 @@ public class TeleportRobotAI : MonoBehaviour
         enemyMovement.Stop();
         agent.isStopped = false;
         ChangeState(RobotState.Attack);
+        PlaySfx(ResolveClip(attackSfx, Level3ProceduralSfx.GetTeleportAttackClip), 1f, 0.92f, 1.08f);
 
         float remainingDistance = dashDistance;
         while (remainingDistance > 0f && player != null && !enemyHealth.IsDead)
@@ -287,6 +306,33 @@ public class TeleportRobotAI : MonoBehaviour
 
         agent.isStopped = true;
         agent.ResetPath();
+    }
+
+    private void SetupAudio()
+    {
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+        sfxSource.spatialBlend = 1f;
+        sfxSource.rolloffMode = AudioRolloffMode.Logarithmic;
+        sfxSource.minDistance = 4f;
+        sfxSource.maxDistance = audioMaxDistance;
+    }
+
+    private AudioClip ResolveClip(AudioClip customClip, System.Func<AudioClip> defaultFactory)
+    {
+        if (customClip != null)
+            return customClip;
+
+        return useDefaultSfxWhenEmpty ? defaultFactory() : null;
+    }
+
+    private void PlaySfx(AudioClip clip, float volumeScale = 1f, float minPitch = 1f, float maxPitch = 1f)
+    {
+        if (sfxSource == null || clip == null || sfxVolume <= 0f)
+            return;
+
+        sfxSource.pitch = Random.Range(minPitch, maxPitch);
+        sfxSource.PlayOneShot(clip, sfxVolume * volumeScale);
     }
 
     private bool TryHitPlayerAlongDash(Vector3 start, Vector3 end)
@@ -399,6 +445,9 @@ public class TeleportRobotAI : MonoBehaviour
         SetBodyVisible(true);
         isActing = false;
         ChangeState(RobotState.Dead);
+
+        AudioClip clip = ResolveClip(deathSfx, Level3ProceduralSfx.GetRobotDeathClip);
+        Level3ProceduralSfx.PlayOneShot3D(clip, transform.position, sfxVolume, 1f, 4f, audioMaxDistance);
     }
 
     private void ChangeState(RobotState newState)

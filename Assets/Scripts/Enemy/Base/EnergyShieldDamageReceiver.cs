@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -14,9 +15,20 @@ public class EnergyShieldDamageReceiver : MonoBehaviour, IDamageable
     [SerializeField, Range(0f, 1f)] private float damageMultiplier = 0.5f;
     [SerializeField] private GameObject shieldVisual;
 
+    [Header("Audio (Leave empty to use default procedural SFX)")]
+    [SerializeField] private bool useDefaultSfxWhenEmpty = true;
+    [SerializeField] private AudioClip shieldActivateSfx;
+    [SerializeField] private AudioClip shieldHitSfx;
+    [SerializeField, Range(0f, 1f)] private float sfxVolume = 0.65f;
+    [SerializeField, Min(1f)] private float audioMaxDistance = 30f;
+
+    private const float HitSfxCooldown = 0.06f;
+
     private EnemyHealth enemyHealth;
+    private AudioSource sfxSource;
     private float nextActivationTime;
     private float shieldEndTime;
+    private float nextHitSfxTime;
 
     public bool IsShieldActive { get; private set; }
 
@@ -26,6 +38,13 @@ public class EnergyShieldDamageReceiver : MonoBehaviour, IDamageable
         activationInterval = Mathf.Max(0.1f, activationInterval);
         activeDuration = Mathf.Clamp(activeDuration, 0.1f, activationInterval);
         damageMultiplier = Mathf.Clamp01(damageMultiplier);
+
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+        sfxSource.spatialBlend = 1f;
+        sfxSource.rolloffMode = AudioRolloffMode.Logarithmic;
+        sfxSource.minDistance = 3.5f;
+        sfxSource.maxDistance = audioMaxDistance;
 
         if (shieldVisual != null)
             shieldVisual.SetActive(false);
@@ -75,11 +94,18 @@ public class EnergyShieldDamageReceiver : MonoBehaviour, IDamageable
             return;
         }
 
+        bool wasDead = enemyHealth.IsDead;
         float adjustedDamage = IsShieldActive
             ? damage * damageMultiplier
             : damage;
 
         enemyHealth.TakeDamage(adjustedDamage, attacker);
+
+        if (!wasDead && IsShieldActive && damage > 0f && Time.time >= nextHitSfxTime)
+        {
+            nextHitSfxTime = Time.time + HitSfxCooldown;
+            PlaySfx(ResolveClip(shieldHitSfx, Level3ProceduralSfx.GetEnergyShieldHitClip), 0.95f, 0.92f, 1.12f);
+        }
     }
 
     private void SetShieldActive(bool active)
@@ -91,5 +117,27 @@ public class EnergyShieldDamageReceiver : MonoBehaviour, IDamageable
 
         if (shieldVisual != null)
             shieldVisual.SetActive(active);
+
+        if (active)
+        {
+            PlaySfx(ResolveClip(shieldActivateSfx, Level3ProceduralSfx.GetEnergyShieldActivateClip), 0.85f, 0.96f, 1.04f);
+        }
+    }
+
+    private AudioClip ResolveClip(AudioClip customClip, Func<AudioClip> defaultFactory)
+    {
+        if (customClip != null)
+            return customClip;
+
+        return useDefaultSfxWhenEmpty ? defaultFactory() : null;
+    }
+
+    private void PlaySfx(AudioClip clip, float volumeScale = 1f, float minPitch = 1f, float maxPitch = 1f)
+    {
+        if (sfxSource == null || clip == null || sfxVolume <= 0f)
+            return;
+
+        sfxSource.pitch = UnityEngine.Random.Range(minPitch, maxPitch);
+        sfxSource.PlayOneShot(clip, sfxVolume * volumeScale);
     }
 }

@@ -65,6 +65,19 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
     [SerializeField] private Color chargeColor = new Color(1f, 0.75f, 0.12f, 1f);
     [SerializeField] private Color beamColor = new Color(0.2f, 0.8f, 1f, 1f);
 
+    [Header("Audio (Leave empty to use default procedural SFX)")]
+    [SerializeField] private bool useDefaultSfxWhenEmpty = true;
+    [SerializeField] private AudioClip projectileSfx;
+    [SerializeField] private AudioClip beamChargeSfx;
+    [SerializeField] private AudioClip beamLoopSfx;
+    [SerializeField] private AudioClip summonSfx;
+    [SerializeField] private AudioClip deathSfx;
+    [SerializeField, Range(0f, 1f)] private float sfxVolume = 0.9f;
+    [SerializeField, Min(1f)] private float audioMaxDistance = 60f;
+
+    private AudioSource oneShotAudioSource;
+    private AudioSource beamAudioSource;
+
     [Header("Runtime")]
     [SerializeField] private CoreState currentState = CoreState.Dormant;
 
@@ -108,6 +121,7 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
         currentHealth = maxHealth;
         CreateEnergyNodes();
         CreateBeamRenderer();
+        SetupAudio();
     }
 
     private void Start()
@@ -144,6 +158,12 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
             Die();
     }
 
+    private bool CanSummonNow()
+    {
+        CleanupSummonedEnemies();
+        return Time.time >= nextSummonTime && summonedEnemies.Count < maxSummonedAtOnce;
+    }
+
     private IEnumerator CombatRoutine()
     {
         while (!isDead)
@@ -162,22 +182,20 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
                 continue;
             }
 
-            if (Time.time >= nextProjectileTime)
+            if (CanSummonNow())
             {
-                nextProjectileTime = Time.time + projectileCooldown;
-                yield return ProjectileVolley();
+                bool summoned = SummonEnemies();
+                nextSummonTime = Time.time + (summoned ? summonCooldown : 3f);
             }
             else if (Time.time >= nextBeamTime)
             {
-                nextBeamTime = Time.time + beamCooldown;
                 yield return BeamAttack();
+                nextBeamTime = Time.time + beamCooldown;
             }
-            else if (Time.time >= nextSummonTime)
+            else if (Time.time >= nextProjectileTime)
             {
-                bool summoned = SummonEnemies();
-                // Retry soon when placement fails instead of silently waiting
-                // through the full summon cooldown.
-                nextSummonTime = Time.time + (summoned ? summonCooldown : 3f);
+                yield return ProjectileVolley();
+                nextProjectileTime = Time.time + projectileCooldown;
             }
             else
             {
@@ -218,6 +236,7 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
     {
         if (player == null)
             return;
+        PlayOneShotSfx(ResolveClip(projectileSfx, Level3ProceduralSfx.GetOmegaProjectileClip), 0.85f, 0.92f, 1.08f);
 
         Vector3 origin = GetAttackOrigin();
         Vector3 target = player.position + Vector3.up * 0.8f;
@@ -264,6 +283,7 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
         currentState = CoreState.ChargingBeam;
         beamDirection = DirectionToPlayer();
         SetBeamVisible(true, chargeColor, beamWidth * 0.35f);
+        PlayBeamAudio(ResolveClip(beamChargeSfx, Level3ProceduralSfx.GetOmegaBeamChargeClip), false);
 
         float chargeEnd = Time.time + beamChargeDuration;
         while (Time.time < chargeEnd && player != null && !isDead)
@@ -282,6 +302,7 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
 
         currentState = CoreState.FiringBeam;
         SetBeamStyle(beamColor, beamWidth);
+        PlayBeamAudio(ResolveClip(beamLoopSfx, Level3ProceduralSfx.GetOmegaBeamLoopClip), true);
         nextBeamDamageTime = Time.time;
         float beamEnd = Time.time + beamDuration;
 
@@ -340,7 +361,7 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
             summonedEnemies.Add(minion);
             spawnedAny = true;
         }
-
+        if (spawnedAny) PlayOneShotSfx(ResolveClip(summonSfx, Level3ProceduralSfx.GetOmegaSummonClip), 1f);
         return spawnedAny;
     }
 
@@ -615,6 +636,7 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
     {
         if (beamRenderer != null)
             beamRenderer.enabled = false;
+        if (beamAudioSource != null && beamAudioSource.isPlaying) beamAudioSource.Stop();
     }
 
     private void Die()
@@ -626,6 +648,7 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
         currentState = CoreState.Dead;
         StopAllCoroutines();
         HideBeam();
+        Level3ProceduralSfx.PlayOneShot3D(ResolveClip(deathSfx, Level3ProceduralSfx.GetOmegaDeathClip), transform.position, sfxVolume, 0.6f, 6f, audioMaxDistance);
         if (coreCollider != null)
             coreCollider.enabled = false;
 
@@ -649,5 +672,55 @@ public class OmegaCoreAI : MonoBehaviour, IDamageable
     {
         if (beamMaterialInstance != null)
             Destroy(beamMaterialInstance);
+    }
+
+    private void SetupAudio()
+    {
+        oneShotAudioSource = CreateAudioSource();
+        beamAudioSource = CreateAudioSource();
+    }
+
+    private AudioSource CreateAudioSource()
+    {
+        AudioSource source = gameObject.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.spatialBlend = 0.7f;
+        source.rolloffMode = AudioRolloffMode.Logarithmic;
+        source.minDistance = 6f;
+        source.maxDistance = audioMaxDistance;
+        return source;
+    }
+
+    private AudioClip ResolveClip(AudioClip customClip, Func<AudioClip> defaultFactory)
+    {
+        if (customClip != null)
+            return customClip;
+
+        return useDefaultSfxWhenEmpty ? defaultFactory() : null;
+    }
+
+    private void PlayOneShotSfx(AudioClip clip, float volumeScale = 1f, float minPitch = 1f, float maxPitch = 1f)
+    {
+        if (oneShotAudioSource == null || clip == null || sfxVolume <= 0f)
+            return;
+
+        oneShotAudioSource.pitch = UnityEngine.Random.Range(minPitch, maxPitch);
+        oneShotAudioSource.PlayOneShot(clip, sfxVolume * volumeScale);
+    }
+
+    private void PlayBeamAudio(AudioClip clip, bool loop)
+    {
+        if (beamAudioSource == null)
+            return;
+
+        beamAudioSource.Stop();
+        if (clip == null || sfxVolume <= 0f)
+            return;
+
+        beamAudioSource.clip = clip;
+        beamAudioSource.loop = loop;
+        beamAudioSource.volume = sfxVolume;
+        beamAudioSource.pitch = 1f;
+        beamAudioSource.Play();
     }
 }
