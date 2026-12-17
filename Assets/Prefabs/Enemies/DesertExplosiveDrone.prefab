@@ -2556,6 +2556,7 @@ GameObject:
   - component: {fileID: 4285089303631526297}
   - component: {fileID: 5820008311029160846}
   - component: {fileID: 1058119039614559554}
+  - component: {fileID: 3642136181088912066}
   m_Layer: 7
   m_Name: DesertExplosiveDrone
   m_TagString: Untagged
@@ -2694,7 +2695,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f6ec290a54976924885da180272b0084, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.05
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -2778,6 +2779,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &3642136181088912066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6936288525521264081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e0c39e9d97708e4d9e8099ef349126b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyItemDrop
+  itemToDrop: {fileID: 1156704985197252814, guid: 651c22dc10f7e074497ed4a4854bdfee, type: 3}
+  dropChance: 0.5
 --- !u!1001 &5557662265555462196
 PrefabInstance:
   m_ObjectHideFlags: 0
