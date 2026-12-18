@@ -7700,7 +7700,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1999247143868075313, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -25.7
+      value: 28.65
       objectReference: {fileID: 0}
     - target: {fileID: 1999247143868075313, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7708,11 +7708,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1999247143868075313, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 58.1
+      value: 64.1
       objectReference: {fileID: 0}
     - target: {fileID: 1999247143868075313, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.34529823
       objectReference: {fileID: 0}
     - target: {fileID: 1999247143868075313, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_LocalRotation.x
@@ -7720,7 +7720,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1999247143868075313, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.938493
       objectReference: {fileID: 0}
     - target: {fileID: 1999247143868075313, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_LocalRotation.z
@@ -7732,7 +7732,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1999247143868075313, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 139.6
       objectReference: {fileID: 0}
     - target: {fileID: 1999247143868075313, guid: f368a395cb2444f0b8667b5f76a4e5bd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -11756,7 +11756,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: bee6dde229ce96c499e6a83e4fc9b619, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.02
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -26077,7 +26077,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3482448670865047006, guid: 8702dc7adabeded4ea14e57050a28d7a, type: 3}
       propertyPath: maxHealth
-      value: 100
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 3482448670865047006, guid: 8702dc7adabeded4ea14e57050a28d7a, type: 3}
       propertyPath: deathSound
