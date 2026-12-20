@@ -22598,6 +22598,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2161326546030498267, guid: d8e1a4b4fd83d224ab2b66ae9d5e18c2, type: 3}
+      propertyPath: mainMenuSceneName
+      value: MainMenu
+      objectReference: {fileID: 0}
     - target: {fileID: 4519453834735137003, guid: d8e1a4b4fd83d224ab2b66ae9d5e18c2, type: 3}
       propertyPath: m_Name
       value: LevelEndCanvas
