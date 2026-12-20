@@ -2792,7 +2792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyItemDrop
   itemToDrop: {fileID: 1156704985197252814, guid: 651c22dc10f7e074497ed4a4854bdfee, type: 3}
-  dropChance: 0.5
+  dropChance: 1
 --- !u!1001 &5557662265555462196
 PrefabInstance:
   m_ObjectHideFlags: 0
