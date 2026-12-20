@@ -461,5 +461,13 @@ public class BossController : MonoBehaviour
             animator.SetFloat("Speed", 0f);
             animator.SetTrigger("Die");
         }
+
+        BossVictoryTrigger victoryTrigger =
+            GetComponent<BossVictoryTrigger>();
+
+        if (victoryTrigger != null)
+        {
+            victoryTrigger.NotifyBossDefeated();
+        }
     }
 }
