@@ -177,6 +177,19 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
+    public void IncreaseMedkitHealAmount(float amount)
+    {
+        if (isDead || amount <= 0f)
+            return;
+
+        medkitHealAmount += amount;
+
+        Debug.Log(
+            $"Medkit healing increased by {amount}. " +
+            $"Current healing amount: {medkitHealAmount}"
+        );
+    }
+
     private void Die()
     {
         if (isDead)
