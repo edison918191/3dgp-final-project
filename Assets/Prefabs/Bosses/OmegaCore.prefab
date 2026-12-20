@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4000000000000000002}
   - component: {fileID: 4000000000000000003}
   - component: {fileID: 4000000000000000004}
+  - component: {fileID: 4209526380661009045}
   m_Layer: 7
   m_Name: OmegaCore
   m_TagString: Untagged
@@ -96,9 +97,9 @@ MonoBehaviour:
   - {fileID: 2465470723031848849, guid: 71b885a5f0a546649ed39f75dfbb9d22, type: 3}
   - {fileID: 2465470723031848849, guid: 6a524ceea0f0448c88cae82ec04e0e11, type: 3}
   - {fileID: 2465470723031848849, guid: bb0998838e394adbaea2981bdb15f424, type: 3}
-  coreMaterial: {fileID: 2100000, guid: 4bc39f85a2854a2b91d88d4b85dfb190, type: 2}
-  energyMaterial: {fileID: 2100000, guid: 92e724be5c7c497a8f39091614f37219, type: 2}
-  beamMaterial: {fileID: 2100000, guid: db29d116842af1d42a9af5a1f84ed952, type: 2}
+  coreMaterial: {fileID: 2100000, guid: e64080161524fdd4ea9591971e7e9cf4, type: 2}
+  energyMaterial: {fileID: 2100000, guid: 3d8a789539a6e0c419001c8b7c2b7b8f, type: 2}
+  beamMaterial: {fileID: 2100000, guid: c996c4edcca53fe478bcc41f851dab48, type: 2}
   chargeColor: {r: 1, g: 0, b: 0, a: 1}
   beamColor: {r: 0, g: 1, b: 1, a: 1}
   useDefaultSfxWhenEmpty: 1
@@ -110,3 +111,16 @@ MonoBehaviour:
   sfxVolume: 0.5
   audioMaxDistance: 60
   currentState: 0
+--- !u!114 &4209526380661009045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4000000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b49dc2297b96ea548b148f59902cee6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossVictoryTrigger
+  victoryMessage: OMEGA CORE DEFEATED
