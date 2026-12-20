@@ -6,12 +6,14 @@ public class BossVictoryTrigger : MonoBehaviour
 
     private EnemyHealth enemyHealth;
     private OmegaCoreAI omegaCore;
+    private DestroyerHealth destroyerHealth;
     private bool triggered;
 
     private void Awake()
     {
         enemyHealth = GetComponent<EnemyHealth>();
         omegaCore = GetComponent<OmegaCoreAI>();
+        destroyerHealth = GetComponent<DestroyerHealth>();
     }
 
     private void OnEnable()
@@ -35,6 +37,10 @@ public class BossVictoryTrigger : MonoBehaviour
             NotifyBossDefeated();
         }
         else if (enemyHealth != null && enemyHealth.IsDead)
+        {
+            NotifyBossDefeated();
+        }
+        else if (destroyerHealth != null && destroyerHealth.IsDead)
         {
             NotifyBossDefeated();
         }
