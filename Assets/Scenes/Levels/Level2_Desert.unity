@@ -4323,6 +4323,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 13638c6bc9b4ec545ab7213957082463, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: 13638c6bc9b4ec545ab7213957082463, type: 3}
       propertyPath: m_Name
       value: Environment_1
@@ -4816,6 +4820,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1b8ed865efbfe9d48b1b717afc48b6eb, type: 2}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 91b8b9eaab44cc34c92fb90f720248c8, type: 2}
     - target: {fileID: 919132149155446097, guid: c08426817ee6a354899f993c95733810, type: 3}
       propertyPath: m_Name
       value: Mounting_3
@@ -5749,6 +5761,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d2bae130b9bd02248b04754986881d0a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: d2bae130b9bd02248b04754986881d0a, type: 3}
       propertyPath: m_Name
       value: Mounting_1 (1)
@@ -6039,6 +6055,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1b8ed865efbfe9d48b1b717afc48b6eb, type: 2}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 91b8b9eaab44cc34c92fb90f720248c8, type: 2}
     - target: {fileID: 919132149155446097, guid: c08426817ee6a354899f993c95733810, type: 3}
       propertyPath: m_Name
       value: Mounting_3 (4)
@@ -6621,6 +6645,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c92950727d72913449ea45a4819e0664, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: c92950727d72913449ea45a4819e0664, type: 3}
       propertyPath: m_Name
       value: Mounting_2 (1)
@@ -8055,6 +8083,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c92950727d72913449ea45a4819e0664, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: c92950727d72913449ea45a4819e0664, type: 3}
       propertyPath: m_Name
       value: Mounting_2
@@ -10992,7 +11024,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8dfa5bdc4026845e4b2853026829d9b9, type: 2}
+  - {fileID: 2100000, guid: c452e836910d8dd4c94d68ef1b9dc59e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11099,6 +11131,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1b8ed865efbfe9d48b1b717afc48b6eb, type: 2}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 91b8b9eaab44cc34c92fb90f720248c8, type: 2}
     - target: {fileID: 919132149155446097, guid: c08426817ee6a354899f993c95733810, type: 3}
       propertyPath: m_Name
       value: Mounting_3 (2)
@@ -11356,6 +11396,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1b8ed865efbfe9d48b1b717afc48b6eb, type: 2}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 91b8b9eaab44cc34c92fb90f720248c8, type: 2}
     - target: {fileID: 919132149155446097, guid: c08426817ee6a354899f993c95733810, type: 3}
       propertyPath: m_Name
       value: Mounting_3 (3)
@@ -13167,6 +13215,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d2bae130b9bd02248b04754986881d0a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: d2bae130b9bd02248b04754986881d0a, type: 3}
       propertyPath: m_Name
       value: Mounting_1 (5)
@@ -16701,6 +16753,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d2bae130b9bd02248b04754986881d0a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: d2bae130b9bd02248b04754986881d0a, type: 3}
       propertyPath: m_Name
       value: Mounting_1
@@ -17925,6 +17981,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c92950727d72913449ea45a4819e0664, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: c92950727d72913449ea45a4819e0664, type: 3}
       propertyPath: m_Name
       value: Mounting_2 (3)
@@ -18799,6 +18859,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c92950727d72913449ea45a4819e0664, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: c92950727d72913449ea45a4819e0664, type: 3}
       propertyPath: m_Name
       value: Mounting_2 (4)
@@ -20484,6 +20548,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c92950727d72913449ea45a4819e0664, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: c92950727d72913449ea45a4819e0664, type: 3}
       propertyPath: m_Name
       value: Mounting_2 (2)
@@ -23497,6 +23565,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1b8ed865efbfe9d48b1b717afc48b6eb, type: 2}
+    - target: {fileID: -7511558181221131132, guid: c08426817ee6a354899f993c95733810, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 91b8b9eaab44cc34c92fb90f720248c8, type: 2}
     - target: {fileID: 919132149155446097, guid: c08426817ee6a354899f993c95733810, type: 3}
       propertyPath: m_Name
       value: Mounting_3 (1)
@@ -26881,6 +26957,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: e69ed5fcab9f22842a72adaca38aab8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c452e836910d8dd4c94d68ef1b9dc59e, type: 2}
     - target: {fileID: 919132149155446097, guid: e69ed5fcab9f22842a72adaca38aab8a, type: 3}
       propertyPath: m_Name
       value: Rock_4
@@ -26954,6 +27034,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d2bae130b9bd02248b04754986881d0a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8100e7ce0e5031a44b2b49efc6ff822c, type: 2}
     - target: {fileID: 919132149155446097, guid: d2bae130b9bd02248b04754986881d0a, type: 3}
       propertyPath: m_Name
       value: Mounting_1 (2)
