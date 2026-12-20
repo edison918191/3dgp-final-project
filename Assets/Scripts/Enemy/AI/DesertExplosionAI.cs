@@ -43,6 +43,21 @@ public class DesertExplosionAI : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        enemyHealth.OnDied += EnemyHealth_OnDied; 
+    }
+
+    private void OnDisable()
+    {
+        enemyHealth.OnDied -= EnemyHealth_OnDied;   
+    }
+
+    private void EnemyHealth_OnDied(GameObject obj)
+    {
+        Explode(true);
+    }
+
     private void Update()
     {
         if (hasExploded || player == null)
@@ -89,7 +104,7 @@ public class DesertExplosionAI : MonoBehaviour
         }
     }
 
-    public void Explode()
+    public void Explode(bool fromKilling = false)
     {
         if (hasExploded)
             return;
@@ -114,7 +129,7 @@ public class DesertExplosionAI : MonoBehaviour
 
         DealExplosionDamage();
 
-        Destroy(gameObject);
+        if (!fromKilling) Destroy(gameObject);
     }
 
     private void DealExplosionDamage()

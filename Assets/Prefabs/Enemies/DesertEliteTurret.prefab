@@ -198,7 +198,7 @@ MonoBehaviour:
   missilePrefab: {fileID: 6149342862268497563, guid: d6619c0717353b74788c1c39290526f1, type: 3}
   missileLaunchPoints:
   - {fileID: 4721461015550031307}
-  missilesPerBarrage: 1
+  missilesPerBarrage: 3
   missileLaunchInterval: 0.5
   attackDamage: 20
   attackCooldown: 5
@@ -218,7 +218,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 95cb4a20285cc74429d20b7d738c2b33, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.2
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0
