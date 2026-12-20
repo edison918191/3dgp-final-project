@@ -148,4 +148,17 @@ public class PlayerStamina : MonoBehaviour
 
         OnStaminaChanged?.Invoke(currentStamina, maxStamina);
     }
+
+    public void IncreaseRegenRate(float amount)
+    {
+        if (amount <= 0f)
+            return;
+
+        regenRate += amount;
+
+        Debug.Log(
+            $"Stamina regeneration increased by {amount}. " +
+            $"Current regeneration rate: {regenRate}/sec"
+        );
+    }
 }
